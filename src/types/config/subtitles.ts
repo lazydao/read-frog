@@ -10,6 +10,7 @@ import {
   MIN_FONT_WEIGHT,
 } from "@/utils/constants/subtitles"
 import { shortcutSchema } from "./shortcut"
+import { transcriptionConfigSchema } from "./transcription"
 import {
   batchQueueConfigSchema,
   createCustomPromptsConfigSchema,
@@ -85,6 +86,7 @@ export const videoSubtitlesSchema = z.object({
   batchQueueConfig: batchQueueConfigSchema,
   customPromptsConfig: subtitleCustomPromptsConfigSchema,
   position: subtitlePositionSchema,
+  transcription: transcriptionConfigSchema.optional(),
 })
 
 export type SubtitlesDisplayMode = z.infer<typeof subtitlesDisplayModeSchema>

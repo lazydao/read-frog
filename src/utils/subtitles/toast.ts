@@ -1,9 +1,7 @@
-import type { ErrorAction } from "@/utils/error-action"
 import { anchoredToastManager, toastManager } from "@/components/ui/base-ui/toast"
-import { sendMessage } from "@/utils/message"
 
 /** Stable, so a double-click refreshes one toast instead of stacking two. */
-const WALL_TOAST_ID = "read-frog-subtitles-wall"
+const WALL_TOAST_ID = "subtitles-notice"
 /**
  * Longer than the shared defaults (5s docked, 3s anchored): this toast is the
  * only place the refusal is explained, and it asks the reader to aim at a
@@ -35,9 +33,9 @@ function usableAnchor(): HTMLElement | null {
   return isAnchorVisible(aiRequestAnchor) ? aiRequestAnchor : null
 }
 
-function show(title: string, action: ErrorAction | undefined, anchor: HTMLElement | null) {
+function show(title: string, anchor: HTMLElement | null) {
   const manager = anchor ? anchoredToastManager : toastManager
-  const toastId = manager.add({
+  manager.add({
     id: WALL_TOAST_ID,
     type: "error",
     title,
@@ -45,27 +43,7 @@ function show(title: string, action: ErrorAction | undefined, anchor: HTMLElemen
     // base-ui's positioner reads side/align off this; its defaults (top,
     // center) are what "above the button" means.
     ...(anchor && { positionerProps: { anchor, sideOffset: 8 } }),
-    ...(action && {
-      actionProps: {
-        children: action.label,
-        onClick: () => {
-          manager.close(toastId)
-          // Content scripts cannot use chrome.tabs — route through the background.
-          void sendMessage("openPage", { url: action.url, active: true })
-        },
-      },
-    }),
   })
-}
-
-/**
- * The one shape every subtitles denial takes: a sentence saying what happened,
- * plus an optional button the user chooses to press. Deliberately never
- * navigates on its own — stealing focus with a new tab in the middle of a
- * video is what this replaces.
- */
-export function showSubtitlesErrorToast(title: string, action?: ErrorAction): void {
-  show(title, action, null)
 }
 
 /**
@@ -76,8 +54,8 @@ export function showSubtitlesErrorToast(title: string, action?: ErrorAction): vo
  * Falls back to the docked corner when that control is off screen — a refusal
  * arriving after the panel closed still has to be seen.
  */
-export function showAiSubtitlesWallToast(title: string, action?: ErrorAction): void {
-  show(title, action, usableAnchor())
+export function showAiSubtitlesWallToast(title: string): void {
+  show(title, usableAnchor())
 }
 
 /**
@@ -85,10 +63,6 @@ export function showAiSubtitlesWallToast(title: string, action?: ErrorAction): v
  * registered anchor is a single slot owned by the AI subtitles button, so a
  * second control sharing it would just overwrite the first.
  */
-export function showAnchoredSubtitlesToast(
-  title: string,
-  anchor: HTMLElement | null,
-  action?: ErrorAction,
-): void {
-  show(title, action, isAnchorVisible(anchor) ? anchor : null)
+export function showAnchoredSubtitlesToast(title: string, anchor: HTMLElement | null): void {
+  show(title, isAnchorVisible(anchor) ? anchor : null)
 }

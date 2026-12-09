@@ -2,14 +2,6 @@ name: TransFrog
 extName: "TransFrog - Səhifə və altyazı tərcüməsi"
 extDescription: "Veb-səhifələri və YouTube altyazılarını öz Sİ və ya tərcümə provayderlərinizlə tərcümə edin."
 uninstallSurveyUrl: https://tally.so/r/nPK6Ob
-account:
-  login: Daxil ol
-  webApp: Veb tətbiqi
-  logout: Çıxış et
-  logoutError: Çıxış etmək mümkün olmadı. Yenidən cəhd edin.
-  grantAccess: İcazə ver
-  grantAccessHint: readfrog.app girişi lazımdır
-  grantAccessError: İcazə verilə bilmədi. Yenidən cəhd edin.
 dataTypes:
   string: Mətn
   number: Ədəd
@@ -57,11 +49,6 @@ popup:
     notification: TransFrog yenilikləri
   aiSmartContext: Süni intellektlə ağıllı kontekst
   aiSmartContextDescription: Tərcümənin keyfiyyətini artırmaq üçün səhifənin kontekstindən istifadə edir. LLM tərcümə provayderi tələb olunur.
-  storeReview:
-    title: TransFrog xoşunuza gəlir?
-    description: Mağazada yazacağınız qısa rəy digər oxucuların onu tapmasına kömək edir.
-    action: Rəy yaz
-    dismiss: Bağla
   more:
     title: Daha çox
     help: Kömək
@@ -151,24 +138,6 @@ options:
     configTitle: Provayder konfiqurasiyası
     addProvider: Provayder əlavə et
     builtInProvider: Daxili provayder
-    builtInAiUsage:
-      title: Daxili süni intellekt kvotası
-      remaining: "$1% qalıb"
-      supportedFeatures: "$1 funksiyanı dəstəkləyir"
-      resetsAt: "$1 vaxtında yenilənir"
-      daily: Gündəlik kvota
-      weekly: Həftəlik kvota
-      oneTime: Bonus kvota
-      expiresAt: "$1 vaxtında bitir"
-      features:
-        pageTranslation: Səhifə tərcüməsi
-        customAction: Fərdi süni intellekt əməliyyatları
-        noteSuggestion: Qeyd təklifləri
-        selectionTranslation: Seçilmiş mətnin tərcüməsi
-        videoSubtitles: Video subtitrləri
-        inputTranslation: Daxil edilən mətnin tərcüməsi
-        languageDetection: Dilin aşkarlanması
-        pdfTranslation: PDF tərcüməsi
     sponsorCta: Sürətli və sərfəli süni intellekt əldə et
     sponsorCtaJalapenoCloud: GLM 5.3 üçün 50% endirim əldə et
     setApiKeyWarning:
@@ -251,13 +220,8 @@ options:
       invalidJson: Yanlış JSON formatı
     providers:
       name:
-        builtInAi: Daxili süni intellekt
-        builtInAiAdvance: Təkmil daxili süni intellekt
         customChatComplete: Fərdi Chat Complete
         customResponses: Fərdi Responses
-      attribution:
-        builtInAi: TransFrog serverlərində işləyən standart model. Pro və Ultra üzvləri ondan həftəlik kvota ilə bütün funksiyalarda istifadə edə bilər; pulsuz planda isə yalnız fərdi süni intellekt əməliyyatlarında işləyir.
-        builtInAiAdvance: Yalnız Ultra üzvləri üçün TransFrog serverlərində işləyən təkmil model. Səhifə tərcüməsini, fərdi süni intellekt əməliyyatlarını və bütün digər daxili süni intellekt funksiyalarını ortaq həftəlik kvota ilə icra edir. Kvotanı standart modeldən daha sürətli sərf edir.
       description:
         openai: GPT-4o kimi modellər təqdim edir
         azure: Azure üzərində yerləşdirdiyiniz OpenAI modelləri
@@ -378,82 +342,6 @@ options:
         urlPattern: URL şablonu
     config:
       title: Konfiqurasiya
-      googleDrive:
-        title: Google Drive ilə bulud sinxronlaşdırması
-        description: Uzaqdakı konfiqurasiya daha yenidirsə endirir, yerli konfiqurasiya daha yenidirsə yükləyir. Lüğətləriniz ayrıca faylda daşınır və bütövlükdə əvəz olunmaq yerinə termin-termin birləşdirilir.
-        sync: Google Drive ilə sinxronlaşdır
-        syncing: Sinxronlaşdırılır...
-        syncSuccess:
-          uploaded: Yerli konfiqurasiya buluda yükləndi
-          downloaded: Uzaqdakı konfiqurasiya tətbiq edildi
-          sameChanges: Hər iki tərəfdə eyni parametr dəyişiklikləri, sinxronlaşdırıldı
-          noChange: Parametrlər artıq sinxrondur
-          unresolved: Parametr münaqişələri həll edildi və sinxronlaşdırıldı
-        syncError: Parametr sinxronizasiyası alınmadı, yenidən cəhd edin
-        accountChangedError: Dialoq açıq ikən daxil olunmuş Google hesabı dəyişdi. Heç nə yüklənmədi — yenidən sinxronlaşdırın.
-        metadataCorrupted: Sinxronlaşdırma metaməlumatları zədələnib, uzaqdakı konfiqurasiya tətbiq edildi
-        lastSyncTime: Son sinxronlaşdırma vaxtı
-        logout: Çıxış et
-        logoutSuccess: Google hesabından çıxış edildi
-        unresolved:
-          title: Konfiqurasiya sinxronlaşdırmasında ziddiyyətlərin həlli
-          description: Yerli və uzaqdakı konfiqurasiyalar fərqlidir. Hər sahə üçün hansı versiyanın saxlanacağını seçin.
-          resolved: Həll edilib
-          unresolved: Həll edilməyib
-          localValue: Yerli dəyər
-          remoteValue: Uzaqdakı dəyər
-          useLocal: Yerli dəyərdən istifadə et
-          useRemote: Uzaqdakı dəyərdən istifadə et
-          useAllLocal: Bütün yerli dəyərlərdən istifadə et
-          useAllRemote: Bütün uzaqdakı dəyərlərdən istifadə et
-          reset: Seçimi sıfırla
-          progress: $1/$2 dəyişiklik həll edilib
-          confirm: Sinxronlaşdırmanı təsdiqlə
-          cancel: Ləğv et
-          hasUnresolvedInChildren: ⚠ Həll edilməmiş dəyişikliklər var
-          item: element
-          items: element
-          unresolvedPrompt: "[Həll edilməyib, seçim edin]"
-          localLatest: Yerli versiya daha yenidir
-          remoteLatest: Uzaqdakı versiya daha yenidir
-          bothChanged: Hər ikisi dəyişib
-          localChanged: Yerli versiya dəyişib
-          remoteChanged: Uzaqdakı versiya dəyişib
-          configValid: Konfiqurasiya düzgündür
-          configInvalid: Konfiqurasiya yanlışdır
-          resolveToContinue: Davam etmək üçün ziddiyyətləri həll edin
-          validationAlert:
-            title: Birləşdirilmiş konfiqurasiyada yoxlama xətaları var.
-            description: "Düzəltmək üçün aşağıdakı fərqləri tənzimləyin:"
-          moreErrors: ...və daha $1 xəta
-        glossary:
-          thisDevice: Bu cihaz
-          cloud: Bulud
-          deleted: Silinib
-          disabled: söndürülüb
-          upToDate: Lüğətlər artıq sinxrondur
-          uploaded: Lüğətlər buluda yükləndi
-          merged: "Lüğətlər sinxronlaşdırıldı: $1 əlavə, $2 yeniləndi, $3 silindi"
-          undo: Geri al
-          undone: Lüğətlər sinxronizasiyadan əvvəlki halına qaytarıldı
-          undoUnavailable: Bu geri alma artıq mümkün deyil — lüğətləriniz o vaxtdan bəri dəyişib.
-          retry: Sinxronizasiya zamanı lüğət dəyişdi. Yenidən işə salın.
-          accountChangedRetry: Dialoq açıq ikən daxil olunmuş Google hesabı dəyişdi. Heç nə yüklənmədi — yenidən sinxronlaşdırın.
-          busy: Başqa bir tab hazırda lüğətlərinizi sinxronlaşdırır.
-          malformed: Drive-dakı lüğət faylı oxuna bilmədi, ona görə heç nə dəyişmədi.
-          versionTooNew: Həmin lüğət faylını TransFrog-un daha yeni versiyası yazıb. Əvvəlcə genişlənməni yeniləyin.
-          duplicateFiles: Drive-ınızda birdən çox lüğət faylı var. Heç nə dəyişmədi - artıq olanı silin.
-          capExceeded: "Birləşdirmə lüğət limitini $1 aşardı. Heç nə dəyişmədi."
-          failed: Lüğət sinxronizasiyası alınmadı
-          review:
-            title: Bu lüğət sinxronizasiyasını nəzərdən keçirin
-            description: İki nüsxənin fərqləndiyi yerlərdə nəyin qalacağını seçin.
-            firstSync: "Bu cihazda ilk sinxronizasiya: buluddan $1, yuxarı $2."
-            accountChanged: "$1 hesabı ilə daxil olmusunuz — bu cihazın sonuncu dəfə sinxronlaşdırdığı hesab deyil. Cihazdakı $2 lüğət sətri bu hesaba yüklənəcək. Yalnız bu hesabın lüğətlərini istəyirsinizsə, ləğv edin, buradakıları silin və yenidən sinxronlaşdırın."
-            destructive: "Bu sinxronizasiya bu cihazdakı $2 lüğət sətrindən $1-ni silir."
-            moreConflicts: "Siyahıda olmayan daha $1 fərq var. Hər biri birləşmənin öz seçimini saxlayır."
-            confirm: Sinxronlaşdır
-            cancel: Ləğv et
       manualSync:
         title: Konfiqurasiyanın əl ilə sinxronlaşdırılması
         description: Ayarlarınızı əl ilə idxal və ixrac edin, lüğətləriniz də birlikdə gəlir
@@ -1432,20 +1320,6 @@ options:
       pauseOnHover:
         title: Üzərinə gələndə dayandır
         description: Göstərici altyazıların üzərində bir müddət qalanda videonu dayandırır, göstərici çəkiləndə oxutmaya davam edir. Axtarmaq üçün sözə klikləmək həmişə dayandırır.
-    aiQuota:
-      title: Süni intellekt subtitrlərinin kvotası
-      description: Süni intellektlə nitqin tanınması istənilən video üçün dəqiq subtitrlər yaradır
-      launchBonusPromo: Əlavə 300 dəqiqə transkripsiya üçün $1 tarixindən əvvəl abunə olun
-      loginRequired: Süni intellekt subtitrlərinin kvotasını görmək üçün daxil olun
-      upgradeRequired: Süni intellekt subtitrləri üçün Pro və ya Ultra abunəliyi tələb olunur
-      pools:
-        subscription: Aylıq kvota
-        launchBonus: İlk buraxılış hədiyyəsi
-      resetsOn: $1 tarixində yenilənir
-      expiresOn: $1 tarixində bitir
-      loadError: Kvotanızı yükləmək mümkün olmadı. Daha sonra yenidən cəhd edin.
-      remainingOf: $1 / $2 dəqiqə qalıb
-      used: $1 dəqiqə istifadə edilib
     style:
       title: Subtitr üslubu
       description: Canlı önbaxışla göstərilmə rejimini, mövqeyi, şriftləri, rəngləri və fonu təyin edin
@@ -1556,7 +1430,6 @@ side:
 translateService:
   title: Tərcümə xidməti
   description: Yalnız veb səhifənin tərcüməsi üçün
-  builtInModels: Daxili modellər
   llmModels: LLM modelləri
   normalTranslator: Adi tərcüməçilər
   selectServices: Xidmətləri seçin
@@ -1721,35 +1594,12 @@ subtitles:
     aiRateLimited: Həddindən artıq sorğu var, daha sonra yenidən cəhd edin
     aiAuthFailed: API autentifikasiyası alınmadı, API açarınızı yoxlayın
     aiServiceUnavailable: Tərcümə xidməti müvəqqəti olaraq əlçatan deyil
-    aiQuotaExceeded: Aylıq süni intellekt subtitr kvotası bitib
-    aiQuotaExceededWithReset: Aylıq süni intellekt subtitr kvotası bitib · $1 tarixində yenilənir
-    aiLoginRequired: Süni intellekt subtitrlərinin kvotasını görmək üçün daxil olun
-    aiSubscriptionRequired: Süni intellekt subtitrləri üçün Pro və ya Ultra abunəliyi tələb olunur
-    aiPaymentRequired: Süni intellekt subtitrləri yaratmağa davam etmək üçün ödəniş üsulunuzu yeniləyin
-    aiVideoTooLong: Bu video süni intellekt subtitrləri üçün həddindən artıq uzundur
     aiLiveReplayUnsupported: Canlı yayım yazıları üçün süni intellekt subtitrləri hələ əlçatan deyil
-    aiStillProcessing: Transkripsiya hələ davam edir. Nəticəni almaq üçün bir neçə dəqiqə sonra yenidən klikləyin
     aiRequestFailed: Süni intellekt subtitr sorğusu alınmadı, daha sonra yenidən cəhd edin
     aiNoResponse: Süni intellekt xidməti cavab vermədi, orijinal mətndən istifadə olunur
     translatedExportFailed: Tərcümə edilmiş subtitrləri yaratmaq mümkün olmadı
     translatedExportIncomplete: Bütün subtitr sətirlərini tərcümə etmək mümkün olmadı
     translatedExportSameLanguage: Mənbə və hədəf dilləri eynidir
-hostedAi:
-  planBadge:
-    pro: Pro və ya Ultra planı tələb olunur · Əldə etmək üçün nişana klikləyin
-    ultra: Ultra planı tələb olunur · Əldə etmək üçün nişana klikləyin
-  availability:
-    authenticationRequired: Bu provayderdən istifadə etmək üçün daxil olun
-    ultraRequired: Ultra planı tələb olunur
-    proRequired: Pro və ya Ultra planı tələb olunur
-    quotaExhausted: Kvota bitib
-    serviceUnavailable: Müvəqqəti olaraq əlçatan deyil
-    usedPercent: "İstifadə edilmiş kvota: $1%"
-    resetsAt: "$1 vaxtında yenilənir"
-  errors:
-    rateLimited: Həddindən artıq sorğu var, daha sonra yenidən cəhd edin.
-    guestRateLimited: Qonaq sorğularının sayı həddindən artıq çoxdur. Daha sonra yenidən cəhd edin.
-    userRateLimited: Həddindən artıq sorğu var. Daha sonra yenidən cəhd edin.
 hotkey:
   control: Ctrl düyməsi
   alt: Option düyməsi

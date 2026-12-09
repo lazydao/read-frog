@@ -2,14 +2,6 @@ name: TransFrog
 extName: TransFrog - 웹 및 자막 번역
 extDescription: 직접 설정한 AI 또는 번역 제공자로 웹페이지와 YouTube 자막을 번역합니다.
 uninstallSurveyUrl: https://tally.so/r/nPK6Ob
-account:
-  login: 로그인
-  webApp: 웹 앱
-  logout: 로그아웃
-  logoutError: 로그아웃하지 못했습니다. 다시 시도해 주세요.
-  grantAccess: 액세스 허용
-  grantAccessHint: readfrog.app 액세스 권한이 필요합니다
-  grantAccessError: 액세스 허용에 실패했습니다. 다시 시도해 주세요.
 dataTypes:
   string: 텍스트
   number: 숫자
@@ -57,11 +49,6 @@ popup:
     notification: TransFrog의 새로운 소식
   aiSmartContext: AI 스마트 컨텍스트
   aiSmartContextDescription: 웹페이지 컨텍스트를 사용하여 번역 품질을 향상시킵니다. LLM 번역 제공자가 필요합니다.
-  storeReview:
-    title: TransFrog 잘 쓰고 계신가요?
-    description: 스토어에 리뷰를 남기면 더 많은 사람이 찾을 수 있어요.
-    action: 리뷰 남기기
-    dismiss: 닫기
   more:
     title: 더보기
     help: 도움말
@@ -151,24 +138,6 @@ options:
     configTitle: 제공업체 구성
     addProvider: 제공업체 추가
     builtInProvider: 내장 제공업체
-    builtInAiUsage:
-      title: 내장 AI 할당량
-      remaining: "$1% 남음"
-      supportedFeatures: "$1개 기능 지원"
-      resetsAt: "$1에 초기화"
-      daily: 일일 할당량
-      weekly: 주간 할당량
-      oneTime: 보너스 할당량
-      expiresAt: "$1에 만료"
-      features:
-        pageTranslation: 페이지 번역
-        customAction: 사용자 지정 AI 작업
-        noteSuggestion: 노트 제안
-        selectionTranslation: 선택 영역 번역
-        videoSubtitles: 비디오 자막
-        inputTranslation: 입력 번역
-        languageDetection: 언어 감지
-        pdfTranslation: PDF 번역
     sponsorCta: 빠르고 가성비 좋은 AI 받기
     sponsorCtaJalapenoCloud: GLM 5.3 50% 할인 받기
     setApiKeyWarning:
@@ -250,13 +219,8 @@ options:
       invalidJson: 잘못된 JSON 형식
     providers:
       name:
-        builtInAi: 내장 AI
-        builtInAiAdvance: 고급 내장 AI
         customChatComplete: 사용자 정의 Chat Complete
         customResponses: 사용자 정의 Responses
-      attribution:
-        builtInAi: TransFrog가 호스팅하는 일반 모델입니다. Pro 및 Ultra 사용자는 주간 할당량 안에서 모든 기능에 사용할 수 있으며, 무료 플랜에서는 사용자 지정 AI 작업에서만 사용할 수 있습니다.
-        builtInAiAdvance: TransFrog가 호스팅하는 고급 모델로, Ultra 멤버 전용입니다. 페이지 번역, 사용자 지정 AI 작업 등 모든 내장 AI 기능에서 사용할 수 있으며 주간 할당량을 공유합니다. 표준 모델보다 할당량이 더 빨리 소모됩니다.
       description:
         openai: GPT-4o 같은 모델을 제공합니다
         azure: Azure 배포를 통해 OpenAI 모델 사용
@@ -377,82 +341,6 @@ options:
         urlPattern: URL 패턴
     config:
       title: 설정
-      googleDrive:
-        title: Google Drive 클라우드 동기화
-        description: 원격이 최신이면 다운로드, 로컬이 최신이면 업로드. 용어집은 별도 파일로 오가며, 통째로 덮어쓰지 않고 항목별로 병합됩니다.
-        sync: Google Drive 동기화
-        syncing: 동기화 중...
-        syncSuccess:
-          uploaded: 로컬 설정이 클라우드에 업로드됨
-          downloaded: 원격 설정이 적용됨
-          sameChanges: 양쪽 설정 변경이 같아 동기화했습니다
-          noChange: 설정이 이미 동기화됨
-          unresolved: 설정 충돌을 해결하고 동기화했습니다
-        syncError: 설정 동기화 실패, 다시 시도해 주세요
-        accountChangedError: 대화 상자가 열려 있는 동안 로그인된 Google 계정이 바뀌었습니다. 아무것도 업로드하지 않았습니다. 다시 동기화하세요.
-        metadataCorrupted: 동기화 메타데이터가 손상되어 원격 구성을 적용했습니다
-        lastSyncTime: 마지막 동기화 시간
-        logout: 로그아웃
-        logoutSuccess: Google 계정에서 로그아웃되었습니다
-        unresolved:
-          title: 구성 동기화 해결
-          description: 로컬 및 원격 구성이 다릅니다. 각 필드에 대해 유지할 버전을 선택하세요.
-          resolved: 해결됨
-          unresolved: 미해결
-          localValue: 로컬 값
-          remoteValue: 원격 값
-          useLocal: 로컬 사용
-          useRemote: 원격 사용
-          useAllLocal: 모두 로컬 사용
-          useAllRemote: 모두 원격 사용
-          reset: 선택 재설정
-          progress: $1/$2개의 변경 해결됨
-          confirm: 동기화 확인
-          cancel: 취소
-          hasUnresolvedInChildren: ⚠ 미해결 변경 포함
-          item: 항목
-          items: 항목
-          unresolvedPrompt: "[미해결 - 선택하세요]"
-          localLatest: 로컬 최신
-          remoteLatest: 원격 최신
-          bothChanged: 양쪽 모두 변경됨
-          localChanged: 로컬이 변경됨
-          remoteChanged: 원격이 변경됨
-          configValid: 구성이 유효합니다
-          configInvalid: 구성이 유효하지 않습니다
-          resolveToContinue: 계속하려면 충돌을 해결하세요
-          validationAlert:
-            title: 병합된 구성에 유효성 검사 오류가 있습니다
-            description: "아래 차이점을 조정하여 수정하세요:"
-          moreErrors: ...그리고 $1개의 오류가 더 있습니다
-        glossary:
-          thisDevice: 이 기기
-          cloud: 클라우드
-          deleted: 삭제됨
-          disabled: 사용 안 함
-          upToDate: 용어집이 이미 최신입니다
-          uploaded: 용어집을 클라우드에 업로드했습니다
-          merged: "용어집을 동기화했습니다: 추가 $1, 수정 $2, 삭제 $3"
-          undo: 실행 취소
-          undone: 용어집을 동기화 전 상태로 되돌렸습니다
-          undoUnavailable: 실행 취소를 더 이상 사용할 수 없습니다 — 이후 용어집이 변경되었습니다.
-          retry: 동기화 중에 용어집이 바뀌었습니다. 다시 실행해 주세요.
-          accountChangedRetry: 대화 상자가 열려 있는 동안 로그인된 Google 계정이 바뀌었습니다. 아무것도 업로드하지 않았습니다. 다시 동기화하세요.
-          busy: 다른 탭에서 용어집을 동기화하고 있습니다.
-          malformed: 클라우드의 용어집 파일을 읽을 수 없어 아무것도 변경하지 않았습니다.
-          versionTooNew: 해당 용어집 파일은 더 새로운 버전의 TransFrog가 저장한 것입니다. 먼저 확장 프로그램을 업데이트하세요.
-          duplicateFiles: 클라우드에 용어집 파일이 여러 개 있습니다. 아무것도 변경하지 않았으니 여분의 파일을 삭제해 주세요.
-          capExceeded: "병합하면 용어집 한도를 $1개 초과하므로 아무것도 변경하지 않았습니다."
-          failed: 용어집 동기화 실패
-          review:
-            title: 이번 용어집 동기화 확인
-            description: 두 사본이 다른 항목에 대해 무엇을 남길지 선택하세요.
-            firstSync: "이 기기의 첫 동기화: 클라우드에서 $1개, 업로드 $2개."
-            accountChanged: "현재 $1(으)로 로그인되어 있으며, 이 기기가 마지막으로 동기화한 계정과 다릅니다. 이 기기의 용어집 항목 $2개가 이 계정으로 업로드됩니다. 이 계정의 용어집만 쓰려면 취소하고, 이 기기의 용어집을 삭제한 뒤 다시 동기화하세요."
-            destructive: "이 동기화는 이 기기의 용어집 항목 $2개 중 $1개를 삭제합니다."
-            moreConflicts: "다른 $1 개의 차이는 목록에 없습니다. 모두 병합 결과를 따릅니다."
-            confirm: 동기화
-            cancel: 취소
       manualSync:
         title: 수동 설정 동기화
         description: 설정을 수동으로 가져오고 내보냅니다. 용어집도 함께 포함됩니다
@@ -1427,20 +1315,6 @@ options:
       pauseOnHover:
         title: 마우스를 올리면 일시정지
         description: 포인터를 자막 위에 잠시 올려 두면 동영상을 일시정지하고, 포인터를 치우면 다시 재생합니다. 단어를 클릭해 조회할 때는 항상 일시정지합니다.
-    aiQuota:
-      title: AI 자막 사용량
-      description: AI 음성 인식으로 모든 동영상에 정확한 자막을 만들어 줍니다
-      launchBonusPromo: $1 이전에 구독하면 전사 300분을 추가로 드립니다
-      loginRequired: 로그인하여 AI 자막 사용량 확인
-      upgradeRequired: AI 자막은 Pro 또는 Ultra 구독이 필요합니다
-      pools:
-        subscription: 월간 할당량
-        launchBonus: 출시 기념 보너스
-      resetsOn: $1에 초기화
-      expiresOn: $1에 만료
-      loadError: 사용량을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.
-      remainingOf: 남은 시간 $1 / $2분
-      used: $1분 사용됨
     style:
       title: 자막 스타일
       description: 표시 모드, 위치, 글꼴, 색상, 배경을 미리보기로 확인하며 설정합니다
@@ -1551,7 +1425,6 @@ side:
 translateService:
   title: 번역 서비스
   description: 웹페이지 번역 전용
-  builtInModels: Built-in Models
   llmModels: LLM Models
   normalTranslator: 일반 번역기
   selectServices: 서비스 선택
@@ -1723,35 +1596,12 @@ subtitles:
     aiRateLimited: 요청이 너무 많습니다. 나중에 다시 시도해 주세요
     aiAuthFailed: API 인증에 실패했습니다. API 키를 확인해 주세요
     aiServiceUnavailable: 번역 서비스를 일시적으로 사용할 수 없습니다
-    aiQuotaExceeded: 이번 달 AI 자막 사용량을 모두 사용했습니다
-    aiQuotaExceededWithReset: 이번 달 AI 자막 사용량을 모두 사용했습니다 · $1에 초기화
-    aiLoginRequired: 로그인하여 AI 자막 사용량 확인
-    aiSubscriptionRequired: AI 자막은 Pro 또는 Ultra 구독이 필요합니다
-    aiPaymentRequired: AI 자막을 계속 생성하려면 결제 수단을 업데이트하세요
-    aiVideoTooLong: 이 영상은 너무 길어 AI 자막을 만들 수 없습니다
     aiLiveReplayUnsupported: 라이브 스트리밍 다시보기는 아직 AI 자막을 지원하지 않습니다
-    aiStillProcessing: 아직 전사가 진행 중입니다. 몇 분 후 다시 클릭해 주세요
     aiRequestFailed: AI 자막 요청에 실패했습니다. 잠시 후 다시 시도해 주세요
     aiNoResponse: AI 서비스가 응답하지 않았습니다. 원문을 표시합니다
     translatedExportFailed: 번역 자막 생성에 실패했습니다
     translatedExportIncomplete: 모든 자막 줄을 번역하지 못했습니다
     translatedExportSameLanguage: 원본 언어와 대상 언어가 같습니다
-hostedAi:
-  planBadge:
-    pro: Pro 또는 Ultra 요금제 가입이 필요합니다 · 배지를 클릭해 요금제 받기
-    ultra: Ultra 요금제 가입이 필요합니다 · 배지를 클릭해 요금제 받기
-  availability:
-    authenticationRequired: 로그인 후 사용할 수 있습니다
-    ultraRequired: Ultra 요금제가 필요합니다
-    proRequired: Pro 또는 Ultra 요금제가 필요합니다
-    quotaExhausted: 할당량을 모두 사용했습니다
-    serviceUnavailable: 일시적으로 사용할 수 없습니다
-    usedPercent: "할당량 사용: $1%"
-    resetsAt: "$1에 초기화"
-  errors:
-    rateLimited: 요청이 너무 많습니다. 나중에 다시 시도해 주세요.
-    guestRateLimited: 게스트 요청이 너무 많습니다. 나중에 다시 시도해 주세요.
-    userRateLimited: 요청이 너무 많습니다. 나중에 다시 시도해 주세요.
 hotkey:
   control: Ctrl
   alt: Option

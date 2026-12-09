@@ -27,7 +27,7 @@ import { i18n } from "@/utils/i18n"
 import { canProviderRefGenerateText } from "@/utils/providers/provider-ref"
 import { resolveProviderRefForCapability } from "@/utils/providers/provider-registry"
 import { removeReactShadowHost } from "@/utils/react-shadow-host/create-shadow-host"
-import { NoSubtitlesError, ToastSubtitlesError, VideoNotFoundError } from "@/utils/subtitles/errors"
+import { NoSubtitlesError, VideoNotFoundError } from "@/utils/subtitles/errors"
 import { optimizeSubtitles } from "@/utils/subtitles/processor/optimizer"
 import {
   buildSubtitlesSummaryContextHash,
@@ -35,7 +35,7 @@ import {
   fetchSubtitlesSummary,
 } from "@/utils/subtitles/processor/translator"
 import { downloadSubtitlesAsSrt } from "@/utils/subtitles/srt"
-import { showAiSubtitlesWallToast, showSubtitlesErrorToast } from "@/utils/subtitles/toast"
+import { showAiSubtitlesWallToast } from "@/utils/subtitles/toast"
 import { requestVideoSummary, VIDEO_SUMMARY_QUERY_SCOPE } from "@/utils/subtitles/video-summary"
 import { queryClient } from "@/utils/tanstack-query"
 import {
@@ -787,6 +787,10 @@ export class UniversalVideoAdapter implements SubtitlesProvidersAdapter {
   }
 
   requestAiSubtitles = async (): Promise<void> => {
+    if (!(await getLocalConfig())?.videoSubtitles.transcription) {
+      showAiSubtitlesWallToast(i18n.t("subtitles.transcription.notConfigured"))
+      return
+    }
     if (await this.config.isLiveContent?.()) {
       showAiSubtitlesWallToast(i18n.t("subtitles.errors.aiLiveReplayUnsupported"))
       return
@@ -1072,23 +1076,9 @@ export class UniversalVideoAdapter implements SubtitlesProvidersAdapter {
 
       const errorMessage = error instanceof Error ? error.message : String(error)
 
-      if (error instanceof ToastSubtitlesError) {
-        // The loading state has no auto-hide of its own (unlike "error"), so
-        // the toast branch has to clear it — otherwise the "Loading AI
-        // subtitles" pill stays on the player forever after a wall.
-        this.subtitlesScheduler?.setState("idle")
-        // Only the AI request has a control on screen to point at; the source
-        // is still AI here because reverting to native happens after this.
-        if (this.source === SUBTITLES_SOURCE.AI) {
-          showAiSubtitlesWallToast(errorMessage, error.action)
-        } else {
-          showSubtitlesErrorToast(errorMessage, error.action)
-        }
-      } else {
-        this.subtitlesScheduler?.setState("error", {
-          message: this.config.silentErrors ? "" : errorMessage,
-        })
-      }
+      this.subtitlesScheduler?.setState("error", {
+        message: this.config.silentErrors ? "" : errorMessage,
+      })
       return false
     }
   }
@@ -1151,22 +1141,10 @@ export class UniversalVideoAdapter implements SubtitlesProvidersAdapter {
 
     const sessionFragments = [...this.sourceProcessedSubtitles]
 
-    // Source track for display fallback; scheduler only receives translated cues
-    // later. Published before the provider resolve below, which none of this
-    // depends on: for a hosted provider that resolve can reach the network, and
-    // this is the only path that puts captions on screen for the translated
-    // flow — so sequencing it second made the original captions wait on a round
-    // trip they never needed, and a hung request (backgroundFetch carries no
-    // timeout) left the player in "loading" showing nothing at all.
     this.publishSourceTrack(sessionFragments)
 
-    // Resolved once per session; the cache key needs the same identity the
-    // background will use, and a hosted ref costs one status fetch here rather
-    // than one per fragment. Narrowed once for the whole session: segmentation
-    // and the summary are generations, so a translate-only provider keeps the
-    // rule-based recut and skips the summary without a doomed prompt attempt
-    // per look-ahead window.
     const operationId = this.switchOperationId
+    // Reuse one model snapshot for the whole session, including generation tasks.
     const providerRef = config ? await resolveSubtitlesProviderRef(config, "lineTranslation") : null
     // Superseded: the session stays unclaimed, or a newer start would resume it untranslated.
     if (this.isSuperseded(operationId)) return
@@ -1186,9 +1164,6 @@ export class UniversalVideoAdapter implements SubtitlesProvidersAdapter {
         rawFragments: this.sessionSubtitles,
         getVideoElement: () => this.subtitlesScheduler?.getVideoElement() ?? null,
         getSourceLanguage: () => this.fetcher.getSourceLanguage(),
-        // The session ref covers segmentation too: both subtitle routes gate on
-        // the same hosted feature, and per-block re-resolution would cost a
-        // hostedAi.status round trip per look-ahead window.
         providerRef: promptableProviderRef,
         preSegmented: this.fetcher.isPreSegmented?.(),
         onChunkSegmented: (chunk, nextFragments) => {

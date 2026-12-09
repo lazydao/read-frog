@@ -2,14 +2,6 @@ name: TransFrog
 extName: TransFrog - ウェブと字幕の翻訳
 extDescription: 自分で設定した AI または翻訳プロバイダーで、ウェブページと YouTube 字幕を翻訳します。
 uninstallSurveyUrl: https://tally.so/r/nPK6Ob
-account:
-  login: ログイン
-  webApp: ウェブアプリ
-  logout: ログアウト
-  logoutError: ログアウトに失敗しました。もう一度お試しください。
-  grantAccess: アクセスを許可
-  grantAccessHint: readfrog.app へのアクセスが必要です
-  grantAccessError: アクセスの許可に失敗しました。もう一度お試しください。
 dataTypes:
   string: テキスト
   number: 数値
@@ -57,11 +49,6 @@ popup:
     notification: TransFrog の最新情報
   aiSmartContext: AI スマートコンテキスト
   aiSmartContextDescription: ウェブページのコンテキストを使用して翻訳品質を向上させます。LLM翻訳プロバイダーが必要です。
-  storeReview:
-    title: TransFrog はいかがですか？
-    description: ストアでのレビューが、他の読者に見つけてもらう助けになります。
-    action: レビューを書く
-    dismiss: 閉じる
   more:
     title: その他
     help: ヘルプ
@@ -151,24 +138,6 @@ options:
     configTitle: プロバイダー設定
     addProvider: プロバイダーを追加
     builtInProvider: 組み込みプロバイダー
-    builtInAiUsage:
-      title: 組み込み AI クォータ
-      remaining: "残り $1%"
-      supportedFeatures: "$1 つの機能に対応"
-      resetsAt: "$1 にリセット"
-      daily: 日次クォータ
-      weekly: 週間クォータ
-      oneTime: ボーナスクォータ
-      expiresAt: "$1 に期限切れ"
-      features:
-        pageTranslation: ページ翻訳
-        customAction: カスタム AI アクション
-        noteSuggestion: ノートの提案
-        selectionTranslation: 選択範囲の翻訳
-        videoSubtitles: 動画字幕
-        inputTranslation: 入力翻訳
-        languageDetection: 言語検出
-        pdfTranslation: PDF 翻訳
     sponsorCta: 高速で高コスパのAIを入手
     sponsorCtaJalapenoCloud: GLM 5.3 を 50% オフで入手
     setApiKeyWarning:
@@ -250,13 +219,8 @@ options:
       invalidJson: 無効なJSON形式
     providers:
       name:
-        builtInAi: 組み込み AI
-        builtInAiAdvance: 高度な組み込み AI
         customChatComplete: カスタム Chat Complete
         customResponses: カスタム Responses
-      attribution:
-        builtInAi: TransFrog がホストする標準モデル。Pro と Ultra のユーザーは週間クォータの範囲ですべての機能で利用でき、無料プランではカスタム AI アクションでのみ利用できます。
-        builtInAiAdvance: TransFrog がホストする高性能モデルで、Ultra メンバー専用です。ページ翻訳やカスタム AI アクションなど、すべての組み込み AI 機能で利用でき、週間クォータを共有します。標準モデルよりクォータの消費が速くなります。
       description:
         openai: GPT-4oなどのモデルを提供
         azure: Azure のデプロイ経由で OpenAI モデルを利用
@@ -377,82 +341,6 @@ options:
         urlPattern: URLパターン
     config:
       title: 設定
-      googleDrive:
-        title: Google Driveクラウド同期
-        description: リモートが新しい場合はダウンロード、ローカルが新しい場合はアップロード。用語集は専用のファイルで同期され、まるごと置き換えではなく用語ごとに統合されます。
-        sync: Google Driveに同期
-        syncing: 同期中...
-        syncSuccess:
-          uploaded: ローカル設定をクラウドにアップロードしました
-          downloaded: リモート設定を適用しました
-          sameChanges: 両側の設定変更が同じため、同期しました
-          noChange: 設定は既に同期済みです
-          unresolved: 設定の競合を解決して同期しました
-        syncError: 設定の同期に失敗しました。もう一度お試しください
-        accountChangedError: ダイアログを開いている間にログイン中の Google アカウントが変わりました。何もアップロードしていません。もう一度同期してください。
-        metadataCorrupted: 同期メタデータが破損しています。リモート設定を適用しました
-        lastSyncTime: 最終同期時間
-        logout: ログアウト
-        logoutSuccess: Googleアカウントからログアウトしました
-        unresolved:
-          title: 設定の同期解決
-          description: ローカルとリモートの設定が異なります。各フィールドについて、保持するバージョンを選択してください。
-          resolved: 解決済み
-          unresolved: 未解決
-          localValue: ローカル値
-          remoteValue: リモート値
-          useLocal: ローカルを使用
-          useRemote: リモートを使用
-          useAllLocal: すべてローカルを使用
-          useAllRemote: すべてリモートを使用
-          reset: 選択をリセット
-          progress: $1/$2 個の変更を解決しました
-          confirm: 同期を確認
-          cancel: キャンセル
-          hasUnresolvedInChildren: ⚠ 未解決の変更を含む
-          item: 項目
-          items: 項目
-          unresolvedPrompt: "[未解決 - 選択してください]"
-          localLatest: ローカル最新
-          remoteLatest: リモート最新
-          bothChanged: 両方が変更されました
-          localChanged: ローカルが変更されました
-          remoteChanged: リモートが変更されました
-          configValid: 設定は有効です
-          configInvalid: 設定は無効です
-          resolveToContinue: 続行するには競合を解決してください
-          validationAlert:
-            title: マージされた設定に検証エラーがあります
-            description: 以下の差異を調整して修正してください：
-          moreErrors: ...他 $1 件のエラー
-        glossary:
-          thisDevice: このデバイス
-          cloud: クラウド
-          deleted: 削除済み
-          disabled: 無効
-          upToDate: 用語集は同期済みです
-          uploaded: 用語集をクラウドにアップロードしました
-          merged: "用語集を同期しました: 追加 $1、更新 $2、削除 $3"
-          undo: 元に戻す
-          undone: 用語集を同期前の状態に戻しました
-          undoUnavailable: この操作は取り消せなくなりました — その後に用語集が変更されています。
-          retry: 同期中に用語集が変更されました。もう一度実行してください。
-          accountChangedRetry: ダイアログを開いている間にログイン中の Google アカウントが変わりました。何もアップロードしていません。もう一度同期してください。
-          busy: 別のタブが用語集を同期しています。
-          malformed: クラウドの用語集ファイルを読み取れなかったため、何も変更していません。
-          versionTooNew: その用語集ファイルは新しいバージョンの TransFrog で書かれています。先に拡張機能を更新してください。
-          duplicateFiles: クラウドに用語集ファイルが複数あります。何も変更していません。余分なファイルを削除してください。
-          capExceeded: "統合すると用語集の上限を $1 件超えるため、何も変更していません。"
-          failed: 用語集の同期に失敗しました
-          review:
-            title: この用語集の同期を確認
-            description: 2 つのコピーが食い違う箇所について、どちらを残すか選んでください。
-            firstSync: "このデバイスでの初回同期：クラウドから $1 件、アップロード $2 件。"
-            accountChanged: "現在 $1 でログインしています。このデバイスが前回同期したアカウントとは別のものです。このデバイスの用語集データ $2 件がこのアカウントにアップロードされます。このアカウントの用語集だけにしたい場合は、キャンセルして、このデバイスの用語集を削除してから、もう一度同期してください。"
-            destructive: "この同期は、このデバイスの用語集データ $2 件のうち $1 件を削除します。"
-            moreConflicts: "ほかに $1 件の相違は一覧にありません。いずれもマージの判断に従います。"
-            confirm: 同期
-            cancel: キャンセル
       manualSync:
         title: 手動設定同期
         description: 設定を手動でインポート・エクスポートします。用語集も一緒に含まれます
@@ -1427,20 +1315,6 @@ options:
       pauseOnHover:
         title: ホバーで一時停止
         description: ポインターを字幕の上にしばらく置くと動画を一時停止し、離すと再生を再開します。単語をクリックして調べるときは常に一時停止します。
-    aiQuota:
-      title: AI字幕の利用枠
-      description: AIの音声認識で、どんな動画にも正確な字幕を生成します
-      launchBonusPromo: $1 までに加入すると、文字起こし 300 分を追加でプレゼント
-      loginRequired: ログインしてAI字幕の利用枠を確認
-      upgradeRequired: AI字幕には Pro または Ultra プランが必要です
-      pools:
-        subscription: 月間クォータ
-        launchBonus: リリース記念ギフト
-      resetsOn: $1 にリセット
-      expiresOn: $1 に失効
-      loadError: 利用枠を読み込めませんでした。しばらくしてから再試行してください。
-      remainingOf: 残り $1 / $2 分
-      used: 使用済み $1 分
     style:
       title: 字幕スタイル
       description: 表示モード・位置・フォント・色・背景を、プレビューを見ながら設定します
@@ -1551,7 +1425,6 @@ side:
 translateService:
   title: 翻訳サービス
   description: ウェブページの翻訳にのみ使用
-  builtInModels: Built-in Models
   llmModels: LLM Models
   normalTranslator: 通常翻訳
   selectServices: サービスを選択
@@ -1723,35 +1596,12 @@ subtitles:
     aiRateLimited: リクエストが多すぎます。後でもう一度お試しください
     aiAuthFailed: API認証に失敗しました。APIキーを確認してください
     aiServiceUnavailable: 翻訳サービスは一時的に利用できません
-    aiQuotaExceeded: 今月のAI字幕の利用枠を使い切りました
-    aiQuotaExceededWithReset: 今月のAI字幕の利用枠を使い切りました・$1 にリセット
-    aiLoginRequired: ログインしてAI字幕の利用枠を確認
-    aiSubscriptionRequired: AI字幕には Pro または Ultra プランが必要です
-    aiPaymentRequired: AI字幕の生成を続けるにはお支払い方法を更新してください
-    aiVideoTooLong: この動画は長すぎるためAI字幕を生成できません
     aiLiveReplayUnsupported: ライブ配信のアーカイブはまだAI字幕に対応していません
-    aiStillProcessing: 文字起こしは進行中です。数分後にもう一度クリックしてください
     aiRequestFailed: AI字幕のリクエストに失敗しました。しばらくしてから再試行してください
     aiNoResponse: AIサービスが応答しませんでした。原文を表示します
     translatedExportFailed: 翻訳字幕の生成に失敗しました
     translatedExportIncomplete: すべての字幕行を翻訳できませんでした
     translatedExportSameLanguage: 元の言語と翻訳先の言語が同じです
-hostedAi:
-  planBadge:
-    pro: Pro または Ultra プランへの加入が必要です · バッジをクリックしてプランを取得
-    ultra: Ultra プランへの加入が必要です · バッジをクリックしてプランを取得
-  availability:
-    authenticationRequired: ログインすると利用できます
-    ultraRequired: Ultra プランが必要です
-    proRequired: Pro または Ultra プランが必要です
-    quotaExhausted: 利用枠を使い切りました
-    serviceUnavailable: 一時的に利用できません
-    usedPercent: "利用枠: $1% 使用済み"
-    resetsAt: "$1 にリセット"
-  errors:
-    rateLimited: リクエストが多すぎます。後でもう一度お試しください。
-    guestRateLimited: ゲストからのリクエストが多すぎます。後でもう一度お試しください。
-    userRateLimited: リクエストが多すぎます。後でもう一度お試しください。
 hotkey:
   control: Ctrl
   alt: Option

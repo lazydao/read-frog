@@ -1,4 +1,3 @@
-import type { ErrorAction } from "@/utils/error-action"
 import { i18n } from "@/utils/i18n"
 
 export class SubtitlesError extends Error {
@@ -8,16 +7,6 @@ export class SubtitlesError extends Error {
     super(code)
     this.name = "SubtitlesError"
     this.code = code
-  }
-}
-
-export class ToastSubtitlesError extends SubtitlesError {
-  readonly action?: ErrorAction
-
-  constructor(code: string, action?: ErrorAction) {
-    super(code)
-    this.name = "ToastSubtitlesError"
-    this.action = action
   }
 }
 

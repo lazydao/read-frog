@@ -5,7 +5,7 @@
 <h1 align="center">TransFrog</h1>
 
 <p align="center">
-  A focused browser extension for translating web pages and YouTube captions with your own models.
+  A focused browser extension for translating web pages and video subtitles with your own models.
 </p>
 
 TransFrog is a streamlined fork of [Read Frog](https://github.com/mengxi-ream/read-frog).
@@ -15,30 +15,37 @@ suite, and does not require a TransFrog-hosted backend.
 ## Features
 
 - Full-page translation with bilingual and translation-only display modes.
-- YouTube caption translation for videos that already provide captions.
+- Subtitle translation on YouTube, X (Twitter), Netflix, Bilibili, Udemy, and edX, with a transcript sidebar, video summaries, and subtitle downloads.
+- Optional AI-generated subtitles for YouTube through a transcription endpoint you configure.
 - User-configured AI and translation providers.
 - OpenAI-compatible custom endpoints and local/self-hosted models such as Ollama.
 - Context-aware translation using page or video metadata.
-- Custom prompts, translation styles, site rules, and request controls.
-- Local browser configuration with no TransFrog account or cloud service.
+- Custom prompts, translation styles, and request controls; bundled and local user-defined site rules.
+- Local glossaries and configuration import/export, with no Read Frog account or cloud sync.
 
 ## Proudly focused
 
 TransFrog is deliberately smaller than a general language-learning or AI-assistant extension.
 
-| Workflow         | Included                                           | Intentionally excluded                                      |
-| ---------------- | -------------------------------------------------- | ----------------------------------------------------------- |
-| Web pages        | Full-page translation, bilingual mode, site rules  | Selection tools, floating overlays, input translation       |
-| Video            | YouTube caption translation                        | Speech recognition, dubbing, video editing                  |
-| Models           | Official providers, custom endpoints, local models | Bundled paid backend or mandatory hosted API                |
-| Product surface  | Popup and focused settings                         | Accounts, Notebase, Translation Hub, statistics, onboarding |
-| Browser services | Local storage and translation cache                | Telemetry, cloud backup, TTS, side panel                    |
+| Workflow         | Included                                                                    | Intentionally excluded                                      |
+| ---------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Web pages        | Full-page translation, bilingual mode, site rules                           | Selection tools, floating overlays, input translation       |
+| Video            | Subtitle translation, sidebar, summaries, downloads, optional transcription | Hosted transcription, dubbing, video editing                |
+| Models           | Official providers, custom endpoints, local models                          | Bundled paid backend or mandatory hosted API                |
+| Product surface  | Popup and focused settings                                                  | Accounts, Notebase, Translation Hub, statistics, onboarding |
+| Browser services | Local storage and translation cache                                         | Telemetry, cloud backup, TTS, side panel                    |
 
 ## Privacy and model access
 
 TransFrog has no project-hosted account or translation backend. Translation requests are sent
 directly to the provider endpoint configured by the user. API keys and settings remain in the
-browser profile. The privacy and retention policy of the selected provider still applies.
+browser profile unless you export them. The privacy and retention policy of the selected provider still applies. Site rules are shipped with the extension or edited locally; they are not downloaded in the background.
+
+### Optional YouTube transcription
+
+Translating existing captions does not require a transcription endpoint. To generate subtitles from audio, go to **Settings → Video Subtitles → AI transcription** and enter the URL of a compatible service you run or trust. Video summaries and AI segmentation use the LLM selected for subtitle translation, not the transcription endpoint.
+
+The transcription service receives `POST` JSON such as `{"url":"https://www.youtube.com/watch?v=dQw4w9WgXcQ","durationSec":213}`. An optional token is sent as `Authorization: Bearer …`. Return `200` with `{"detectedLanguage":"en","segments":[{"start":0,"end":2.5,"text":"Hello"}]}` (times in seconds), or return `202` with a same-origin `Location` for polling by `GET`. A pending poll may return `202` again; a finished poll returns the same transcript JSON. Use HTTPS or loopback HTTP. TransFrog does not supply a transcription server.
 
 ## Build and install
 

@@ -12,10 +12,10 @@ import { useMemo, useState } from "react"
 import { Button } from "@/components/ui/base-ui/button"
 import { Field } from "@/components/ui/base-ui/field"
 import { CSSCodeEditor } from "@/components/ui/css-code-editor"
-import { env } from "@/env"
 import { useDebouncedValue } from "@/hooks/use-debounced-value"
 import { MAX_CUSTOM_CSS_LENGTH } from "@/types/config/translate"
 import { configFieldsAtomMap } from "@/utils/atoms/config"
+import { UPSTREAM_DOCUMENTATION_URL } from "@/utils/constants/links"
 import { lintCSS } from "@/utils/css/lint-css"
 import { i18n } from "@/utils/i18n"
 import { cn } from "@/utils/styles/utils"
@@ -64,7 +64,7 @@ export function CSSEditor() {
       {/* The section heading already names this editor, so the row carries only the docs link. */}
       <div className="flex items-start justify-end">
         <a
-          href={`${env.WXT_WEBSITE_URL}/docs/page-translation/style`}
+          href={`${UPSTREAM_DOCUMENTATION_URL}/docs/page-translation/style`}
           className="text-xs text-link hover:opacity-90"
           target="_blank"
           rel="noreferrer"

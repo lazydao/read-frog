@@ -10,7 +10,6 @@ import {
 } from "@/utils/content-runtime/parts"
 import { logger } from "@/utils/logger"
 import { isSiteEnabled, SITE_CONTROL_URL_WINDOW_KEY } from "@/utils/site-control"
-import { ensureRemoteSiteRulesLoaded } from "@/utils/site-rules/active"
 import { getEffectiveSiteRule } from "@/utils/site-rules/effective"
 import { resolveSiteControlUrl } from "./iframe-injection-utils"
 import { getPageTranslationEnabled } from "./page-translation-state"
@@ -316,7 +315,7 @@ export function setupIframeInjection() {
   // translation eagerly injects host content into newly completed subframes.
   browser.webNavigation.onCompleted.addListener(async (details) => {
     try {
-      const [config] = await Promise.all([getLocalConfig(), ensureRemoteSiteRulesLoaded()])
+      const config = await getLocalConfig()
       if (details.frameId === 0) {
         if (!isFullRuntimeAutoInjectUrl(details.url, config)) return
 

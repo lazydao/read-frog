@@ -2,14 +2,6 @@ name: TransFrog
 extName: TransFrog - 網頁與字幕翻譯
 extDescription: 使用自行設定的 AI 或翻譯服務，翻譯網頁和 YouTube 字幕。
 uninstallSurveyUrl: https://tally.so/r/3E9XDL
-account:
-  login: 登入
-  webApp: 網頁應用程式
-  logout: 退出登入
-  logoutError: 退出登入失敗，請重試
-  grantAccess: 授予存取權限
-  grantAccessHint: 需要存取 readfrog.app
-  grantAccessError: 授予存取權限失敗，請重試
 dataTypes:
   string: 文字
   number: 數字
@@ -57,11 +49,6 @@ popup:
     notification: TransFrog更新動態
   aiSmartContext: AI 智慧上下文
   aiSmartContextDescription: 結合網頁前後文提升翻譯品質。需要設定 LLM 翻譯服務提供者。
-  storeReview:
-    title: 用得還順手嗎？
-    description: 到商店留個評價，能幫助更多人發現TransFrog。
-    action: 去評價
-    dismiss: 關閉
   more:
     title: 更多
     help: 說明
@@ -151,24 +138,6 @@ options:
     configTitle: 提供者設定
     addProvider: 新增提供者
     builtInProvider: 內建提供者
-    builtInAiUsage:
-      title: 內建 AI 額度
-      remaining: "剩餘 $1%"
-      supportedFeatures: "支援 $1 項功能"
-      resetsAt: "$1 重置"
-      daily: 每日額度
-      weekly: 每週額度
-      oneTime: 贈送額度
-      expiresAt: "$1 到期"
-      features:
-        pageTranslation: 網頁翻譯
-        customAction: 自訂 AI 指令
-        noteSuggestion: 猜你想存
-        selectionTranslation: 選取文字翻譯
-        videoSubtitles: 影片字幕
-        inputTranslation: 輸入翻譯
-        languageDetection: 語言偵測
-        pdfTranslation: PDF 翻譯
     sponsorCta: 取得高速高性價比 AI
     sponsorCtaJalapenoCloud: 取得 GLM 5.3 五折優惠
     setApiKeyWarning:
@@ -251,13 +220,8 @@ options:
       invalidJson: JSON 格式無效
     providers:
       name:
-        builtInAi: 內建 AI
-        builtInAiAdvance: 高級內建 AI
         customChatComplete: 自訂 Chat Complete
         customResponses: 自訂 Responses
-      attribution:
-        builtInAi: 由 TransFrog 託管的普通模型。Pro 和 Ultra 使用者可在全部功能上使用，消耗每週額度；免費使用者僅支援在自訂 AI 指令使用。
-        builtInAiAdvance: 由 TransFrog 託管的進階模型，Ultra 會員專屬。網頁翻譯、自訂 AI 指令等全部內建 AI 功能均可使用，共享每週額度，額度消耗比標準模型更快。
       description:
         openai: 提供 GPT-4o 等模型
         azure: 透過 Azure 部署使用 OpenAI 模型
@@ -378,82 +342,6 @@ options:
         urlPattern: URL 模式
     config:
       title: 設定
-      googleDrive:
-        title: Google Drive 雲端同步
-        description: 遠端設定較新時下載，本機設定較新時上傳；術語庫走單獨一個檔案，逐條合併而不是整份覆蓋。
-        sync: 同步到 Google Drive
-        syncing: 同步中…
-        syncSuccess:
-          uploaded: 本機設定已上傳至雲端
-          downloaded: 已套用遠端設定
-          sameChanges: 兩端設定變更相同，已同步
-          noChange: 設定已是最新狀態
-          unresolved: 設定衝突已解決並同步
-        syncError: 設定同步失敗，請重試
-        accountChangedError: 對話框開啟期間登入的 Google 帳號發生變化，未上傳任何內容，請重新同步。
-        metadataCorrupted: 同步資料損壞，已自動套用遠端設定
-        lastSyncTime: 最後同步時間
-        logout: 登出帳號
-        logoutSuccess: 已登出 Google 帳號
-        unresolved:
-          title: 設定同步解決
-          description: 本機與雲端設定存在差異，請選擇每個欄位要保留的版本。
-          resolved: 已解決
-          unresolved: 未解決
-          localValue: 本機值
-          remoteValue: 遠端值
-          useLocal: 使用本機
-          useRemote: 使用遠端
-          useAllLocal: 全選本機
-          useAllRemote: 全選遠端
-          reset: 撤銷選擇
-          progress: 已解決 $1/$2 個變更
-          confirm: 確認同步
-          cancel: 取消
-          hasUnresolvedInChildren: ⚠ 包含待解決項
-          item: 項
-          items: 項
-          unresolvedPrompt: "[待解決 - 請選擇]"
-          localLatest: 本機最新
-          remoteLatest: 遠端最新
-          bothChanged: 雙方已變更
-          localChanged: 本機已變更
-          remoteChanged: 遠端已變更
-          configValid: 設定有效
-          configInvalid: 設定無效
-          resolveToContinue: 解決衝突後繼續
-          validationAlert:
-            title: 合併後的設定存在驗證錯誤
-            description: 請調整下方差異以修復：
-          moreErrors: …還有 $1 個錯誤
-        glossary:
-          thisDevice: 本機
-          cloud: 雲端
-          deleted: 已刪除
-          disabled: 已停用
-          upToDate: 術語庫已是最新
-          uploaded: 術語庫已上傳到雲端
-          merged: "詞彙庫已同步：新增 $1，更新 $2，刪除 $3"
-          undo: 復原
-          undone: 術語庫已還原成同步前的樣子
-          undoUnavailable: 該復原已失效 — 之後詞彙庫已發生變化。
-          retry: 同步期間術語庫有變動，請再執行一次。
-          accountChangedRetry: 對話框開啟期間登入的 Google 帳號發生變化，未上傳任何內容，請重新同步。
-          busy: 另一個分頁正在同步你的術語庫。
-          malformed: 雲端的術語庫檔案無法讀取，本次未做任何變更。
-          versionTooNew: 該術語庫檔案由較新版本的 TransFrog 寫入，請先更新擴充功能。
-          duplicateFiles: 你的雲端有多個術語庫檔案，本次未做任何變更，請先刪除多餘的那個。
-          capExceeded: "合併後會超出術語庫上限 $1 筆，本次未做任何變更。"
-          failed: 術語庫同步失敗
-          review:
-            title: 確認這次術語庫同步
-            description: 兩邊不一致的地方，請選擇要保留哪一個。
-            firstSync: "本機首次同步：從雲端接收 $1 筆，上傳 $2 筆。"
-            accountChanged: "目前登入的是 $1，和這台裝置上次同步的帳號不是同一個。本機的 $2 筆術語庫資料會被上傳到這個帳號。如果只想要這個帳號的術語庫，請取消、先把本機的刪掉，再同步一次。"
-            destructive: "這次同步會刪除本機 $2 筆術語庫資料中的 $1 筆。"
-            moreConflicts: "另有 $1 處差異未列出，均按合併結果處理。"
-            confirm: 同步
-            cancel: 取消
       manualSync:
         title: 手動設定同步
         description: 手動匯入匯出你的設定，術語庫也一併帶走
@@ -1437,20 +1325,6 @@ options:
       pauseOnHover:
         title: 懸停暫停
         description: 滑鼠在字幕上停留片刻時暫停影片，移開後繼續播放。點擊單字查詢時一律會暫停。
-    aiQuota:
-      title: AI 字幕額度
-      description: AI 利用語音轉文字技術取得任何影片的準確字幕
-      launchBonusPromo: $1 之前購買會員額外贈送 300 分鐘轉錄額度
-      loginRequired: 登入後查看你的 AI 字幕額度
-      upgradeRequired: AI 字幕需要 Pro 或 Ultra 訂閱
-      pools:
-        subscription: 每月額度
-        launchBonus: 上線贈送
-      resetsOn: $1 重置
-      expiresOn: $1 過期
-      loadError: 無法載入額度，請稍後重試。
-      remainingOf: 剩餘 $1 / $2 分鐘
-      used: 已用 $1 分鐘
     style:
       title: 字幕樣式
       description: 顯示模式、位置、字型、顏色和背景，都對著預覽調
@@ -1561,7 +1435,6 @@ side:
 translateService:
   title: 翻譯服務
   description: 僅用於翻譯網頁內容
-  builtInModels: 內建模型
   llmModels: 大語言模型
   normalTranslator: 一般翻譯
   selectServices: 選擇服務
@@ -1733,35 +1606,12 @@ subtitles:
     aiRateLimited: 請求過於頻繁，請稍後再試
     aiAuthFailed: API 認證失敗，請檢查 API 金鑰
     aiServiceUnavailable: 翻譯服務暫時無法使用
-    aiQuotaExceeded: 本月 AI 字幕額度已用完
-    aiQuotaExceededWithReset: 本月 AI 字幕額度已用完，$1 重置
-    aiLoginRequired: 登入後查看你的 AI 字幕額度
-    aiSubscriptionRequired: AI 字幕需要 Pro 或 Ultra 訂閱
-    aiPaymentRequired: 請更新付款方式後繼續產生 AI 字幕
-    aiVideoTooLong: 影片過長，暫不支援產生 AI 字幕
     aiLiveReplayUnsupported: 暫不支援為直播回放產生 AI 字幕
-    aiStillProcessing: 轉錄仍在進行中，幾分鐘後再點一次即可繼續取得
     aiRequestFailed: AI 字幕請求失敗，請稍後重試
     aiNoResponse: AI 服務未回應，使用原文顯示
     translatedExportFailed: 產生翻譯字幕失敗
     translatedExportIncomplete: 未能翻譯所有字幕行
     translatedExportSameLanguage: 來源語言和目標語言相同
-hostedAi:
-  planBadge:
-    pro: 需開通 Pro 或 Ultra 方案 · 點擊徽章獲取方案
-    ultra: 需開通 Ultra 方案 · 點擊徽章獲取方案
-  availability:
-    authenticationRequired: 登入後可使用
-    ultraRequired: 需要 Ultra 方案
-    proRequired: 需要 Pro 或 Ultra 方案
-    quotaExhausted: 額度已用完
-    serviceUnavailable: 暫時無法使用
-    usedPercent: "額度已使用 $1%"
-    resetsAt: "$1 重置"
-  errors:
-    rateLimited: 請求過於頻繁，請稍後再試
-    guestRateLimited: 訪客請求過於頻繁，請稍後再試
-    userRateLimited: 請求過於頻繁，請稍後再試
 hotkey:
   control: Ctrl
   alt: Option

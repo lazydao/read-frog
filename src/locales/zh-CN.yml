@@ -2,14 +2,6 @@ name: TransFrog
 extName: TransFrog - 网页与字幕翻译
 extDescription: 使用你自己配置的 AI 或翻译服务，翻译网页和 YouTube 字幕。
 uninstallSurveyUrl: https://tally.so/r/3E9XDL
-account:
-  login: 登录
-  webApp: 网页应用
-  logout: 退出登录
-  logoutError: 退出登录失败，请重试
-  grantAccess: 授予访问权限
-  grantAccessHint: 需要访问 readfrog.app
-  grantAccessError: 授予访问权限失败，请重试
 dataTypes:
   string: 文本
   number: 数字
@@ -57,11 +49,6 @@ popup:
     notification: TransFrog更新动态
   aiSmartContext: AI 智能上下文
   aiSmartContextDescription: 结合网页上下文提升翻译效果。需要配置 LLM 翻译服务商。
-  storeReview:
-    title: 用得还顺手吗？
-    description: 去商店留个评价，能帮更多人发现TransFrog。
-    action: 去评价
-    dismiss: 关闭
   more:
     title: 更多
     help: 帮助
@@ -151,24 +138,6 @@ options:
     configTitle: 提供商配置
     addProvider: 添加提供商
     builtInProvider: 内置提供商
-    builtInAiUsage:
-      title: 内置 AI 额度
-      remaining: "剩余 $1%"
-      supportedFeatures: "支持 $1 项功能"
-      resetsAt: "$1 重置"
-      daily: 每日额度
-      weekly: 每周额度
-      oneTime: 赠送额度
-      expiresAt: "$1 过期"
-      features:
-        pageTranslation: 网页翻译
-        customAction: 自定义 AI 指令
-        noteSuggestion: 猜你想存
-        selectionTranslation: 划词翻译
-        videoSubtitles: 视频字幕
-        inputTranslation: 输入翻译
-        languageDetection: 语言检测
-        pdfTranslation: PDF 翻译
     sponsorCta: 获取高速性价比 AI
     sponsorCtaJalapenoCloud: 获取 GLM 5.3 五折优惠
     setApiKeyWarning:
@@ -251,13 +220,8 @@ options:
       invalidJson: JSON 格式无效
     providers:
       name:
-        builtInAi: 内置 AI
-        builtInAiAdvance: 高级内置 AI
         customChatComplete: 自定义 Chat Complete
         customResponses: 自定义 Responses
-      attribution:
-        builtInAi: 由 TransFrog 托管的普通模型。Pro 和 Ultra 用户可在全部功能上使用，消耗每周额度；免费用户仅支持在自定义 AI 指令使用。
-        builtInAiAdvance: 由 TransFrog 托管的高级模型，Ultra 会员专属。网页翻译、自定义 AI 指令等全部内置 AI 功能均可使用，共享每周额度，额度消耗比标准模型更快。
       description:
         openai: 提供 GPT-4o 等模型
         azure: 通过 Azure 部署使用 OpenAI 模型
@@ -378,82 +342,6 @@ options:
         urlPattern: URL 模式
     config:
       title: 配置
-      googleDrive:
-        title: Google Drive 云端同步
-        description: 远端配置较新时下载，本地配置较新时上传；术语库走单独一个文件，按条合并而不是整份覆盖。
-        sync: 同步到 Google Drive
-        syncing: 同步中...
-        syncSuccess:
-          uploaded: 本地配置已上传至云端
-          downloaded: 已应用远程配置
-          sameChanges: 两端配置改动相同，已同步
-          noChange: 配置已是最新状态
-          unresolved: 配置冲突已解决并同步
-        syncError: 配置同步失败，请重试
-        accountChangedError: 对话框打开期间登录的 Google 账号发生了变化，未上传任何内容，请重新同步。
-        metadataCorrupted: 同步数据损坏，已自动应用远端配置
-        lastSyncTime: 最后同步时间
-        logout: 登出账号
-        logoutSuccess: 已登出 Google 账号
-        unresolved:
-          title: 配置同步解决
-          description: 本地与云端配置存在差异，请选择每个字段要保留的版本。
-          resolved: 已解决
-          unresolved: 未解决
-          localValue: 本地值
-          remoteValue: 远端值
-          useLocal: 使用本地
-          useRemote: 使用远端
-          useAllLocal: 全选本地
-          useAllRemote: 全选远端
-          reset: 撤销选择
-          progress: 已解决 $1/$2 个更改
-          confirm: 确认同步
-          cancel: 取消
-          hasUnresolvedInChildren: ⚠ 包含待解决项
-          item: 项
-          items: 项
-          unresolvedPrompt: "[待解决 - 请选择]"
-          localLatest: 本地最新
-          remoteLatest: 远端最新
-          bothChanged: 双方已更改
-          localChanged: 本地已更改
-          remoteChanged: 远端已更改
-          configValid: 配置有效
-          configInvalid: 配置无效
-          resolveToContinue: 解决冲突后继续
-          validationAlert:
-            title: 合并后的配置存在验证错误
-            description: 请调整下方差异以修复：
-          moreErrors: ...还有 $1 个错误
-        glossary:
-          thisDevice: 本机
-          cloud: 云端
-          deleted: 已删除
-          disabled: 已停用
-          upToDate: 术语库已是最新
-          uploaded: 术语库已上传到云端
-          merged: "术语库已同步：新增 $1，更新 $2，删除 $3"
-          undo: 撤销
-          undone: 术语库已恢复到同步前的样子
-          undoUnavailable: 该撤销已失效 — 之后术语库已发生变化。
-          retry: 同步过程中术语库有改动，请再运行一次。
-          accountChangedRetry: 对话框打开期间登录的 Google 账号发生了变化，未上传任何内容，请重新同步。
-          busy: 另一个标签页正在同步你的术语库。
-          malformed: 云端的术语库文件无法读取，本次未做任何改动。
-          versionTooNew: 那个术语库文件由更新版本的 TransFrog 写入，请先升级扩展。
-          duplicateFiles: 你的云端存在多个术语库文件，本次未做任何改动，请先删掉多余的那个。
-          capExceeded: "合并后会超出术语库上限 $1 条，本次未做任何改动。"
-          failed: 术语库同步失败
-          review:
-            title: 确认这次术语库同步
-            description: 两边不一致的地方，请选择保留哪一个。
-            firstSync: "本机首次同步：从云端接收 $1 条，上传 $2 条。"
-            accountChanged: "当前登录的是 $1，和这台设备上次同步的账号不是同一个。本机的 $2 条术语库数据会被上传到这个账号。如果只想要这个账号的术语库，请取消、先把本机的删掉，再同步一次。"
-            destructive: "这次同步会删掉本机 $2 条术语库数据中的 $1 条。"
-            moreConflicts: "另有 $1 处差异未列出，均按合并结果处理。"
-            confirm: 同步
-            cancel: 取消
       manualSync:
         title: 手动配置同步
         description: 手动导入导出你的配置，术语库也一并带走
@@ -1437,20 +1325,6 @@ options:
       pauseOnHover:
         title: 悬停暂停
         description: 鼠标在字幕上停留片刻时暂停视频，移开后继续播放。点击单词查询时始终会暂停。
-    aiQuota:
-      title: AI 字幕额度
-      description: AI 利用语音转文字技术获取任何视频的准确字幕
-      launchBonusPromo: $1 之前购买会员额外赠送 300 分钟转录额度
-      loginRequired: 登录后查看你的 AI 字幕额度
-      upgradeRequired: AI 字幕需要 Pro 或 Ultra 订阅
-      pools:
-        subscription: 每月额度
-        launchBonus: 上线赠送
-      resetsOn: $1 重置
-      expiresOn: $1 过期
-      loadError: 无法加载额度，请稍后重试。
-      remainingOf: 剩余 $1 / $2 分钟
-      used: 已用 $1 分钟
     style:
       title: 字幕样式
       description: 显示模式、位置、字体、颜色和背景，都对着预览调
@@ -1561,7 +1435,6 @@ side:
 translateService:
   title: 翻译服务
   description: 仅用于翻译网页内容
-  builtInModels: 内建模型
   llmModels: 大语言模型
   normalTranslator: 普通翻译
   selectServices: 选择服务
@@ -1697,8 +1570,18 @@ subtitles:
       retry: 重试
       emptyTitle: 没有可显示的字幕
       backToCurrent: 回到当前
-  loadingAiSubtitles: 正在加载 AI 字幕中（预计 3 分钟）
-  aiSubtitlesHint: 通过先进 AI 识别语音生成准确字幕，无官方字幕时依然可用。
+  loadingAiSubtitles: 正在加载 AI 字幕…
+  transcription:
+    title: AI 字幕转录
+    description: 使用你自己的转录端点生成 YouTube 字幕。留空则不生成字幕，不影响翻译已有字幕。
+    endpoint: 转录端点地址
+    apiKey: Bearer 令牌（可选）
+    save: 保存
+    saved: 已保存
+    invalid: 请使用 HTTPS，或本机 HTTP 地址，且不要在 URL 中填写凭据。
+    error: 无法保存转录设置。
+    hint: 通过你配置的转录端点生成字幕。
+    notConfigured: 请先在「视频字幕」设置中填写转录端点。
   requestAiSubtitles: 请求 AI 字幕
   usingAiSubtitles: 正在使用 AI 字幕中
   settings: 字幕设置
@@ -1733,35 +1616,13 @@ subtitles:
     aiRateLimited: 请求过于频繁，请稍后再试
     aiAuthFailed: API 认证失败，请检查您的 API 密钥
     aiServiceUnavailable: 翻译服务暂时不可用
-    aiQuotaExceeded: 本月 AI 字幕额度已用完
-    aiQuotaExceededWithReset: 本月 AI 字幕额度已用完，$1 重置
-    aiLoginRequired: 登录后查看你的 AI 字幕额度
-    aiSubscriptionRequired: AI 字幕需要 Pro 或 Ultra 订阅
-    aiPaymentRequired: 请更新支付方式后继续生成 AI 字幕
-    aiVideoTooLong: 视频过长，暂不支持生成 AI 字幕
     aiLiveReplayUnsupported: 暂不支持为直播回放生成 AI 字幕
-    aiStillProcessing: 转录仍在进行中，几分钟后再点一次即可继续获取
+    aiStillProcessing: 转录耗时过长，请稍后重试。
     aiRequestFailed: AI 字幕请求失败，请稍后重试
     aiNoResponse: AI 服务未响应，使用原文显示
     translatedExportFailed: 生成翻译字幕失败
     translatedExportIncomplete: 未能翻译所有字幕行
     translatedExportSameLanguage: 源语言和目标语言相同
-hostedAi:
-  planBadge:
-    pro: 需开通 Pro 或 Ultra 套餐 · 点击徽章获取套餐
-    ultra: 需开通 Ultra 套餐 · 点击徽章获取套餐
-  availability:
-    authenticationRequired: 登录后可使用
-    ultraRequired: 需要 Ultra 套餐
-    proRequired: 需要 Pro 或 Ultra 套餐
-    quotaExhausted: 额度已用完
-    serviceUnavailable: 暂时不可用
-    usedPercent: "额度已使用 $1%"
-    resetsAt: "$1 重置"
-  errors:
-    rateLimited: 请求过于频繁，请稍后再试
-    guestRateLimited: 游客请求过于频繁，请稍后再试
-    userRateLimited: 请求过于频繁，请稍后再试
 hotkey:
   control: Ctrl
   alt: Option

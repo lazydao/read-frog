@@ -7,14 +7,10 @@ import { executeTranslate } from "@/utils/host/translate/execute-translate"
 import { normalizePromptContextValue } from "@/utils/host/translate/translate-text"
 import { onMessage } from "@/utils/message"
 import { getSubtitlesTranslatePrompt } from "@/utils/prompts/subtitles"
-import { canProviderRefGenerateText } from "@/utils/providers/provider-ref"
+import { canProviderRefGenerateText, requireLocalProvider } from "@/utils/providers/provider-ref"
 import { withTabProcessing } from "./tab-processing-state"
 import { getOrGenerateTranslationContextSummary } from "./translation-context-summary"
-import {
-  createSubtitlesTranslationQueues,
-  getLocalProviderConfig,
-  shouldUseBatchQueue,
-} from "./translation-queues"
+import { createSubtitlesTranslationQueues, shouldUseBatchQueue } from "./translation-queues"
 
 /** Register handlers synchronously while queue initialization runs in the background. */
 export function setupSubtitlesTranslationHandlers(): void {
@@ -27,7 +23,6 @@ export function setupSubtitlesTranslationHandlers(): void {
         data: {
           text,
           langConfig: sentLangConfig,
-          providerRef,
           scheduleAt,
           hash,
           webTitle,
@@ -37,6 +32,7 @@ export function setupSubtitlesTranslationHandlers(): void {
           glossaryRevision,
         },
       } = message
+      const providerConfig = requireLocalProvider(message.data.providerRef).config
       const langConfig = normalizeLanguageConfig(sentLangConfig)
 
       if (hash) {
@@ -53,12 +49,11 @@ export function setupSubtitlesTranslationHandlers(): void {
         videoSummary: normalizePromptContextValue(summary),
       }
 
-      if (shouldUseBatchQueue(providerRef)) {
+      if (shouldUseBatchQueue(providerConfig)) {
         const data = {
           text,
           langConfig,
-          provider: providerRef,
-          hostedFeature: "videoSubtitles" as const,
+          provider: providerConfig,
           hash,
           scheduleAt,
           context,
@@ -69,15 +64,8 @@ export function setupSubtitlesTranslationHandlers(): void {
         }
         result = await batchQueue.enqueue(data)
       } else {
-        // Unreachable for system refs — shouldUseBatchQueue always batches them —
-        // but it must fail loudly rather than silently mistranslate if that ever
-        // changes, since executeTranslate only understands a local config.
-        const localConfig = getLocalProviderConfig(providerRef)
-        if (!localConfig) {
-          throw new Error("Built-in AI subtitle translation must use the batch queue")
-        }
         const thunk = (signal?: AbortSignal) =>
-          executeTranslate(text, langConfig, localConfig, getSubtitlesTranslatePrompt, {
+          executeTranslate(text, langConfig, providerConfig, getSubtitlesTranslatePrompt, {
             signal,
             glossaryTerms,
           })
@@ -111,7 +99,6 @@ export function setupSubtitlesTranslationHandlers(): void {
       title: videoTitle,
       textContent: subtitlesContext,
       providerRef,
-      hostedFeature: "videoSubtitles",
       // Deliberately without the title, matching the previous key: a video's
       // transcript identifies it, and including a title that players mutate
       // would miss the cache on every re-render.

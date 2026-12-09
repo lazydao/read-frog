@@ -8,11 +8,9 @@ import { selectFreshTranslateProviders } from "@/utils/config/default-translate-
 import { setLocalConfig } from "@/utils/config/storage"
 import { CONFIG_STORAGE_KEY, THEME_STORAGE_KEY } from "@/utils/constants/config"
 import { initI18n, setUiLanguage } from "@/utils/i18n"
-import { ensureInstalledAtRecorded } from "@/utils/install-time"
 import { logger } from "@/utils/logger"
 import { onMessage, sendMessage } from "@/utils/message"
 import { openOptionsPage } from "@/utils/navigation"
-import { ensureRemoteSiteRulesLoaded } from "@/utils/site-rules/active"
 import { runAiSegmentSubtitles } from "./ai-segmentation"
 import { dispatchBackgroundStreamPort } from "./background-stream"
 import { initializeActionIcons, registerActionIconListeners } from "./browser-action-icon"
@@ -24,13 +22,12 @@ import {
   setUpDatabaseCleanup,
 } from "./db-cleanup"
 import { setupGlossaryMessageHandlers } from "./glossary"
-import { setupHostedAiStatusHandler } from "./hosted-ai-status"
 import { setupIframeInjection } from "./iframe-injection"
 import { setupLLMGenerateTextMessageHandlers } from "./llm-generate-text"
 import { setupPageTranslationHandlers } from "./page-translation"
 import { proxyFetch } from "./proxy-fetch"
-import { setUpSiteRulesUpdate } from "./site-rules-update"
 import { setupSubtitlesTranslationHandlers } from "./subtitles-translation"
+import { setupTranscription } from "./transcription"
 import { translationMessage } from "./translation-signal"
 import { setupVideoSummaryHandlers } from "./video-summary"
 
@@ -57,11 +54,6 @@ export default defineBackground({
     logger.info("Hello background!", { id: browser.runtime.id })
 
     browser.runtime.onInstalled.addListener(async (details) => {
-      // First, and for every reason rather than just "install": this is the only place the
-      // install time is ever recorded, and it must not be lost to a service worker dying
-      // during the slower work below.
-      await ensureInstalledAtRecorded()
-
       await ensureInitializedConfig()
       logger.info("[Background] Extension installed or updated", { reason: details.reason })
 
@@ -138,10 +130,9 @@ export default defineBackground({
     // the SW so wake-triggering messages are never dropped during init.
     setupPageTranslationHandlers()
     setupSubtitlesTranslationHandlers()
+    setupTranscription()
     setupVideoSummaryHandlers()
     void setUpDatabaseCleanup()
-    setUpSiteRulesUpdate()
-    void ensureRemoteSiteRulesLoaded()
 
     // Start config and i18n initialization without delaying synchronous listener
     // registration. Consumers that materialize localized config-derived data await
@@ -154,7 +145,6 @@ export default defineBackground({
     })()
 
     proxyFetch()
-    setupHostedAiStatusHandler()
     setupGlossaryMessageHandlers()
     setupLLMGenerateTextMessageHandlers()
 

@@ -16,19 +16,16 @@ import {
   hasInlineAtomTokens,
 } from "@/utils/host/translate/inline-atom-tokens"
 import { normalizePromptContextValue } from "@/utils/host/translate/translate-text"
-import { validateProviderHostedFeature } from "@/utils/hosted-ai/routing"
 import { logger } from "@/utils/logger"
 import { onMessage } from "@/utils/message"
 import { getTranslatePrompt } from "@/utils/prompts/translate"
-import { canProviderRefGenerateText } from "@/utils/providers/provider-ref"
+import { canProviderRefGenerateText, requireLocalProvider } from "@/utils/providers/provider-ref"
 import { TranslationCancelledError } from "@/utils/request/cancellation"
 import { withTabProcessing } from "./tab-processing-state"
 import { getOrGenerateTranslationContextSummary } from "./translation-context-summary"
 import {
   buildTranslationScopeKey,
   createWebPageTranslationQueues,
-  getLocalProviderConfig,
-  getQueuedTranslationRouting,
   shouldUseBatchQueue,
 } from "./translation-queues"
 
@@ -59,13 +56,11 @@ export function setupPageTranslationHandlers(): void {
 
   onMessage("enqueueTranslateRequest", (message) =>
     withTabProcessing(message.sender?.tab, "page", async () => {
-      const routing = getQueuedTranslationRouting(message.data)
       const { requestQueue, batchQueue } = await queuesPromise
       const {
         data: {
           text,
           langConfig: sentLangConfig,
-          providerRef,
           scheduleAt,
           hash,
           textFormat,
@@ -80,6 +75,7 @@ export function setupPageTranslationHandlers(): void {
           glossaryRevision,
         },
       } = message
+      const providerConfig = requireLocalProvider(message.data.providerRef).config
       const langConfig = normalizeLanguageConfig(sentLangConfig)
       const scope = buildTranslationScopeKey(message.sender, sessionId)
 
@@ -116,11 +112,11 @@ export function setupPageTranslationHandlers(): void {
         webSummary: normalizePromptContextValue(webSummary),
       }
 
-      if (shouldUseBatchQueue(providerRef)) {
+      if (shouldUseBatchQueue(providerConfig)) {
         const data = {
           text,
           langConfig,
-          ...routing,
+          provider: providerConfig,
           hash,
           scheduleAt,
           context,
@@ -132,13 +128,9 @@ export function setupPageTranslationHandlers(): void {
         }
         result = await batchQueue.enqueue(data)
       } else {
-        const localProvider = getLocalProviderConfig(providerRef)
-        if (!localProvider) {
-          throw new Error("Invalid local page translation provider")
-        }
         // Create thunk based on type and params
         const thunk = (signal?: AbortSignal) =>
-          executeTranslate(text, langConfig, localProvider, getTranslatePrompt, {
+          executeTranslate(text, langConfig, providerConfig, getTranslatePrompt, {
             textFormat,
             preserveLineBreaks,
             signal,
@@ -179,7 +171,6 @@ export function setupPageTranslationHandlers(): void {
   )
 
   onMessage("getOrGenerateWebPageSummary", async (message) => {
-    validateProviderHostedFeature(message.data.providerRef, message.data.hostedFeature)
     const { requestQueue } = await queuesPromise
     const { webTitle, webContent, providerRef } = message.data
 

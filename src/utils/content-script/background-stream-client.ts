@@ -1,6 +1,5 @@
 import type {
   BackgroundStreamResponseMap,
-  BackgroundStreamStructuredObjectSerializablePayload,
   BackgroundStreamTextSerializablePayload,
 } from "@/types/background-stream"
 import { BACKGROUND_STREAM_PORTS } from "@/types/background-stream"
@@ -17,17 +16,6 @@ export function streamBackgroundText(
 ) {
   return createPortStreamPromise<BackgroundStreamResponseMap["streamText"]>(
     BACKGROUND_STREAM_PORTS.streamText,
-    serializablePayload,
-    options,
-  )
-}
-
-export function streamBackgroundStructuredObject(
-  serializablePayload: BackgroundStreamStructuredObjectSerializablePayload,
-  options: ContentScriptStreamOptions<BackgroundStreamResponseMap["streamStructuredObject"]> = {},
-) {
-  return createPortStreamPromise<BackgroundStreamResponseMap["streamStructuredObject"]>(
-    BACKGROUND_STREAM_PORTS.streamStructuredObject,
     serializablePayload,
     options,
   )

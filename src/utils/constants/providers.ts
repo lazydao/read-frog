@@ -16,7 +16,6 @@ import deeplxLogoDark from "@/assets/providers/deeplx-dark.svg?url&no-inline"
 import deeplxLogoLight from "@/assets/providers/deeplx-light.svg?url&no-inline"
 import jalapenoCloudLogo from "@/assets/providers/jalapeno-cloud.png?url&no-inline"
 import tensdaqLogoColor from "@/assets/providers/tensdaq-color.svg?url&no-inline"
-import { env } from "@/env"
 import {
   API_PROVIDER_TYPES,
   DEDICATED_LLM_PROVIDER_TYPES,
@@ -31,6 +30,7 @@ import {
 } from "@/types/config/provider"
 import { omit, pick } from "@/types/utils"
 import { APP_NAME } from "@/utils/constants/app"
+import { UPSTREAM_DOCUMENTATION_URL } from "@/utils/constants/links"
 import { i18n } from "@/utils/i18n"
 import { getLobeIconsCDNUrlFn } from "../logo"
 
@@ -239,12 +239,12 @@ export const PROVIDER_ITEMS: Record<
   "openai-compatible": {
     logo: () => customProviderLogo,
     name: "Custom Chat Complete",
-    website: `${env.WXT_WEBSITE_URL}/docs/providers/openai-compatible-providers`,
+    website: `${UPSTREAM_DOCUMENTATION_URL}/docs/providers/openai-compatible-providers`,
   },
   "open-responses": {
     logo: () => customResponsesLogo,
     name: "Custom Responses",
-    website: `${env.WXT_WEBSITE_URL}/docs/providers/openai-compatible-providers`,
+    website: `${UPSTREAM_DOCUMENTATION_URL}/docs/providers/openai-compatible-providers`,
   },
   openrouter: {
     logo: getLobeIconsCDNUrlFn("openrouter"),
@@ -649,11 +649,11 @@ export const MICROSOFT_TRANSLATE_PROVIDER_ID = DEFAULT_PROVIDER_CONFIG["microsof
  */
 export const FORCED_PROVIDER_HEADERS: Partial<Record<LLMProviderTypes, Record<string, string>>> = {
   jalapenocloud: {
-    "HTTP-Referer": env.WXT_WEBSITE_URL,
+    "HTTP-Referer": UPSTREAM_DOCUMENTATION_URL,
     "X-Jalapeno-Title": APP_NAME,
   },
   openrouter: {
-    "HTTP-Referer": env.WXT_WEBSITE_URL,
+    "HTTP-Referer": UPSTREAM_DOCUMENTATION_URL,
     "X-OpenRouter-Title": APP_NAME,
   },
   // Anthropic's API refuses direct browser calls without this, so it is not a default the user

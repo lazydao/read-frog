@@ -2,23 +2,13 @@ import path from "node:path"
 import process from "node:process"
 import ViteYaml from "@modyfi/vite-plugin-yaml"
 import { defineConfig } from "wxt"
-import { z } from "zod"
 import { escapeNoncharactersPlugin } from "./scripts/escape-noncharacters"
-import {
-  createExtensionClientEnvSchema,
-  isLocalPackagesEnabled,
-  LOCAL_PACKAGES_DEDUPE,
-  resolveExtensionEnv,
-} from "./src/env/shared"
+import { isLocalPackagesEnabled, LOCAL_PACKAGES_DEDUPE } from "./src/env/shared"
 
 const WXT_API_KEY_PATTERN = /^WXT_.*API_KEY/
 // entrypoints/content-runtime, the ES module behind every page's content scripts
 const CONTENT_RUNTIME_NAME = "content-runtime"
-const ALLOWED_BUNDLED_API_KEYS = new Set(["WXT_POSTHOG_API_KEY"])
 const useLocalPackages = isLocalPackagesEnabled(process.env)
-// This fork has no hosted service environment. Keep local builds zero-config while
-// allowing release maintainers to opt back into strict validation when needed.
-const shouldSkipEnvValidation = process.env.WXT_VALIDATE_ENV !== "true"
 // Root of the read-frog monorepo whose source is aliased in when developing
 // with local packages. Defaults to the sibling checkout; override with
 // WXT_MONOREPO_PATH to point at a git worktree (relative or absolute).
@@ -36,7 +26,6 @@ export default defineConfig({
   alias: useLocalPackages
     ? {
         "@read-frog/definitions": path.resolve(monorepoRoot, "packages/definitions/src"),
-        "@read-frog/api-contract": path.resolve(monorepoRoot, "packages/api-contract/src"),
         "@read-frog/layout-engine": path.resolve(monorepoRoot, "packages/layout-engine/src"),
       }
     : {},
@@ -84,7 +73,6 @@ export default defineConfig({
           strict_min_version: "140.0",
           data_collection_permissions: {
             required: ["none"],
-            optional: ["technicalAndInteraction"],
           },
         },
       },
@@ -185,16 +173,9 @@ export default defineConfig({
             {
               name: "check-api-key-env",
               buildStart() {
-                z.object(
-                  createExtensionClientEnvSchema(
-                    configEnv.mode === "production",
-                    shouldSkipEnvValidation,
-                  ),
-                ).parse(resolveExtensionEnv(process.env))
-
-                const apiKeyVars = Object.keys(process.env)
-                  .filter((key) => WXT_API_KEY_PATTERN.test(key))
-                  .filter((key) => !ALLOWED_BUNDLED_API_KEYS.has(key))
+                const apiKeyVars = Object.keys(process.env).filter((key) =>
+                  WXT_API_KEY_PATTERN.test(key),
+                )
 
                 if (apiKeyVars.length > 0) {
                   throw new Error(

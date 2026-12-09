@@ -7,7 +7,6 @@ import {
   getEffectiveSiteControlUrl,
   isSiteEnabled,
 } from "@/utils/site-control"
-import { ensureRemoteSiteRulesLoaded } from "@/utils/site-rules/active"
 import { mountContentToasts } from "../toasts/main"
 import { bootstrapHostContent } from "./runtime"
 
@@ -35,7 +34,7 @@ export async function runHostContent(ctx: ContentScriptContext) {
 
   // Site rules resolve synchronously during translation, so the remote ones
   // must be in place before anything can start it.
-  await Promise.all([initI18n(initialConfig?.uiLanguage), ensureRemoteSiteRulesLoaded()])
+  await initI18n(initialConfig?.uiLanguage)
 
   if (window === window.top) {
     void mountContentToasts(ctx).catch((error) => {

@@ -2,14 +2,6 @@ name: TransFrog
 extName: TransFrog - Páginas y subtítulos
 extDescription: Traduce páginas web y subtítulos de YouTube con tus propios proveedores de IA o traducción.
 uninstallSurveyUrl: https://tally.so/r/nPK6Ob
-account:
-  login: Iniciar sesión
-  webApp: Aplicación web
-  logout: Cerrar sesión
-  logoutError: No se pudo cerrar sesión. Inténtalo de nuevo.
-  grantAccess: Conceder acceso
-  grantAccessHint: Necesita acceso a readfrog.app
-  grantAccessError: No se pudo conceder el acceso. Inténtalo de nuevo.
 dataTypes:
   string: Texto
   number: Número
@@ -57,11 +49,6 @@ popup:
     notification: Novedades de TransFrog
   aiSmartContext: Contexto inteligente de IA
   aiSmartContextDescription: Usa el contexto de la página web para mejorar la calidad de la traducción. Requiere un proveedor de traducción LLM.
-  storeReview:
-    title: ¿Te gusta TransFrog?
-    description: Una reseña en la tienda ayuda a que otros lectores lo descubran.
-    action: Escribir una reseña
-    dismiss: Descartar
   more:
     title: Más
     help: Ayuda
@@ -151,24 +138,6 @@ options:
     configTitle: Configuración de proveedores
     addProvider: Añadir proveedor
     builtInProvider: Proveedor integrado
-    builtInAiUsage:
-      title: Cuota de IA integrada
-      remaining: "$1% restante"
-      supportedFeatures: "Compatible con $1 funciones"
-      resetsAt: "Se restablece el $1"
-      daily: Cuota diaria
-      weekly: Cuota semanal
-      oneTime: Crédito de regalo
-      expiresAt: "Caduca el $1"
-      features:
-        pageTranslation: Traducción de página
-        customAction: Acciones de IA personalizadas
-        noteSuggestion: Sugerencias de notas
-        selectionTranslation: Traducción de la selección
-        videoSubtitles: Subtítulos de video
-        inputTranslation: Traducción de entrada
-        languageDetection: Detección de idioma
-        pdfTranslation: Traducción de PDF
     sponsorCta: Obtén IA rápida y rentable
     sponsorCtaJalapenoCloud: Obtén un 50 % de descuento en GLM 5.3
     setApiKeyWarning:
@@ -251,13 +220,8 @@ options:
       invalidJson: Formato JSON no válido
     providers:
       name:
-        builtInAi: IA integrada
-        builtInAiAdvance: IA integrada avanzada
         customChatComplete: Personalizado Chat Complete
         customResponses: Personalizado Responses
-      attribution:
-        builtInAi: Modelo estándar alojado por TransFrog. Los usuarios Pro y Ultra pueden usarlo en todas las funciones con una cuota semanal; en el plan gratuito solo funciona en las acciones de IA personalizadas.
-        builtInAiAdvance: Modelo avanzado alojado por TransFrog, exclusivo para miembros Ultra. Funciona en todas las funciones de IA integrada — traducción de página, acciones de IA personalizadas y más — con una cuota semanal compartida. Consume la cuota más rápido que el modelo estándar.
       description:
         openai: Proporciona modelos como GPT-4o
         azure: Modelos OpenAI hospedados en Azure mediante tus implementaciones
@@ -378,82 +342,6 @@ options:
         urlPattern: Patrón de URL
     config:
       title: Configuración
-      googleDrive:
-        title: Sincronización cloud con Google Drive
-        description: Descarga la configuración cuando la remota es más reciente, sube la configuración cuando la local es más reciente. Tus glosarios viajan en un archivo propio y se fusionan término a término en vez de reemplazarse.
-        sync: Sincronizar con Google Drive
-        syncing: Sincronizando...
-        syncSuccess:
-          uploaded: Configuración local subida a la nube
-          downloaded: Configuración remota aplicada
-          sameChanges: Los mismos cambios de configuración en ambos lados, sincronizado
-          noChange: La configuración ya está sincronizada
-          unresolved: Conflictos de configuración resueltos y sincronizados
-        syncError: Error al sincronizar la configuración, inténtalo de nuevo
-        accountChangedError: La cuenta de Google conectada cambió mientras el diálogo estaba abierto. No se subió nada; vuelve a sincronizar.
-        metadataCorrupted: Metadatos de sincronización dañados, configuración remota aplicada
-        lastSyncTime: Última sincronización a las
-        logout: Cerrar sesión
-        logoutSuccess: Sesión de cuenta de Google cerrada
-        unresolved:
-          title: Resolución de sincronización de configuración
-          description: Las configuraciones local y remota difieren. Elige qué versión conservar para cada campo.
-          resolved: Resuelto
-          unresolved: Sin resolver
-          localValue: Valor local
-          remoteValue: Valor remoto
-          useLocal: Usar local
-          useRemote: Usar remoto
-          useAllLocal: Usar todo local
-          useAllRemote: Usar todo remoto
-          reset: Restablecer selección
-          progress: $1/$2 cambios resueltos
-          confirm: Confirmar sincronización
-          cancel: Cancelar
-          hasUnresolvedInChildren: ⚠ Contiene cambios sin resolver
-          item: elemento
-          items: elementos
-          unresolvedPrompt: "[Unresolved - Please select]"
-          localLatest: Local más reciente
-          remoteLatest: Remoto más reciente
-          bothChanged: Ambos cambiaron
-          localChanged: Local cambió
-          remoteChanged: Remoto cambió
-          configValid: La configuración es válida
-          configInvalid: La configuración no es válida
-          resolveToContinue: Resuelve los conflictos para continuar
-          validationAlert:
-            title: La configuración combinada tiene errores de validación.
-            description: "Ajusta las diferencias siguientes para corregir:"
-          moreErrors: ...y $1 errores más
-        glossary:
-          thisDevice: Este dispositivo
-          cloud: Nube
-          deleted: Eliminado
-          disabled: desactivado
-          upToDate: Los glosarios ya están sincronizados
-          uploaded: Glosarios subidos a la nube
-          merged: "Glosarios sincronizados: $1 añadidos, $2 actualizados, $3 eliminados"
-          undo: Deshacer
-          undone: Glosarios restaurados a como estaban antes de la sincronización
-          undoUnavailable: "Esa acción ya no se puede deshacer: tus glosarios han cambiado desde entonces."
-          retry: El glosario cambió durante la sincronización. Vuelve a ejecutarla.
-          accountChangedRetry: La cuenta de Google conectada cambió mientras el diálogo estaba abierto. No se subió nada; vuelve a sincronizar.
-          busy: Otra pestaña está sincronizando tus glosarios ahora mismo.
-          malformed: No se pudo leer el archivo de glosarios de tu Drive, así que no se cambió nada.
-          versionTooNew: Ese archivo de glosarios lo escribió una versión más reciente de TransFrog. Actualiza la extensión primero.
-          duplicateFiles: Tu Drive tiene más de un archivo de glosarios. No se cambió nada - elimina el sobrante.
-          capExceeded: "La fusión superaría el límite de glosarios en $1. No se cambió nada."
-          failed: Falló la sincronización de glosarios
-          review:
-            title: Revisa esta sincronización de glosarios
-            description: Elige qué conservar donde las dos copias no coinciden.
-            firstSync: "Primera sincronización en este dispositivo: $1 llegan de la nube, $2 se suben."
-            accountChanged: "Has iniciado sesión como $1, que no es la cuenta con la que este dispositivo se sincronizó por última vez. Sus $2 filas de glosario se subirán a esta cuenta. Para quedarte solo con los glosarios de esta cuenta, cancela, borra los de aquí y sincroniza de nuevo."
-            destructive: "Esta sincronización elimina $1 de las $2 filas de glosario de este dispositivo."
-            moreConflicts: "Hay $1 diferencias más que no se muestran. Cada una conserva la elección de la fusión."
-            confirm: Sincronizar
-            cancel: Cancelar
       manualSync:
         title: Sincronización manual de configuración
         description: Importa y exporta tu configuración manualmente, con tus glosarios incluidos
@@ -1432,20 +1320,6 @@ options:
       pauseOnHover:
         title: Pausar al pasar el cursor
         description: Pausa el vídeo mientras el puntero se detiene sobre los subtítulos y lo reanuda al apartarlo. Hacer clic en una palabra para buscarla siempre pausa.
-    aiQuota:
-      title: Cuota de subtítulos con IA
-      description: El reconocimiento de voz con IA te da subtítulos precisos para cualquier vídeo
-      launchBonusPromo: Suscríbete antes del $1 y obtén 300 minutos de transcripción adicionales
-      loginRequired: Inicia sesión para ver tu cuota de subtítulos con IA
-      upgradeRequired: Los subtítulos con IA requieren una suscripción Pro o Ultra
-      pools:
-        subscription: Cuota mensual
-        launchBonus: Regalo de lanzamiento
-      resetsOn: Se restablece el $1
-      expiresOn: Caduca el $1
-      loadError: No se pudo cargar tu cuota. Inténtalo de nuevo más tarde.
-      remainingOf: Quedan $1 / $2 min
-      used: Usados $1 min
     style:
       title: Estilo de subtítulos
       description: Modo de visualización, posición, fuentes, colores y fondo, ajustados sobre una vista previa en vivo
@@ -1556,7 +1430,6 @@ side:
 translateService:
   title: Servicio de traducción
   description: Solo para traducir la página web
-  builtInModels: Built-in Models
   llmModels: LLM Models
   normalTranslator: Traductor normal
   selectServices: Seleccionar servicios
@@ -1728,35 +1601,12 @@ subtitles:
     aiRateLimited: Demasiadas solicitudes, inténtalo de nuevo más tarde
     aiAuthFailed: Error de autenticación de API; revisa tu clave API
     aiServiceUnavailable: Servicio de traducción temporalmente no disponible
-    aiQuotaExceeded: Cuota mensual de subtítulos con IA agotada
-    aiQuotaExceededWithReset: Cuota mensual de subtítulos con IA agotada · se restablece el $1
-    aiLoginRequired: Inicia sesión para ver tu cuota de subtítulos con IA
-    aiSubscriptionRequired: Los subtítulos con IA requieren una suscripción Pro o Ultra
-    aiPaymentRequired: Actualiza tu método de pago para seguir generando subtítulos con IA
-    aiVideoTooLong: Este video es demasiado largo para los subtítulos con IA
     aiLiveReplayUnsupported: Los subtítulos con IA aún no están disponibles para repeticiones de transmisiones en vivo
-    aiStillProcessing: La transcripción sigue en curso — vuelve a hacer clic en unos minutos para retomarla
     aiRequestFailed: Error al solicitar subtítulos con IA, inténtalo de nuevo más tarde
     aiNoResponse: El servicio AI no respondió; se usa el texto original
     translatedExportFailed: No se pudieron generar los subtítulos traducidos
     translatedExportIncomplete: No se pudieron traducir todas las líneas de subtítulos
     translatedExportSameLanguage: El idioma de origen y el de destino son iguales
-hostedAi:
-  planBadge:
-    pro: Requiere el plan Pro o Ultra · Haz clic en la insignia para obtenerlo
-    ultra: Requiere el plan Ultra · Haz clic en la insignia para obtenerlo
-  availability:
-    authenticationRequired: Inicia sesión para usar este proveedor
-    ultraRequired: Se requiere el plan Ultra
-    proRequired: Se requiere el plan Pro o Ultra
-    quotaExhausted: Cuota agotada
-    serviceUnavailable: No disponible temporalmente
-    usedPercent: "Cuota utilizada: $1%"
-    resetsAt: "Se restablece a las $1"
-  errors:
-    rateLimited: Demasiadas solicitudes, inténtalo de nuevo más tarde.
-    guestRateLimited: Demasiadas solicitudes de invitado. Inténtalo de nuevo más tarde.
-    userRateLimited: Demasiadas solicitudes. Inténtalo de nuevo más tarde.
 hotkey:
   control: Ctrl
   alt: Opción

@@ -119,9 +119,6 @@ export function SummarySection() {
           </StatusCard>
         ))
         // Already actionable; a settings link would point away from it.
-        .with({ status: "hostedUnavailable" }, ({ message }) => (
-          <StatusCard icon={<IconFileTextAi />} title={message} />
-        ))
         .exhaustive()
     )
   }

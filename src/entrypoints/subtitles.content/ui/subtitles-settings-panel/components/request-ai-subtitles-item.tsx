@@ -7,7 +7,6 @@ import { SUBTITLES_SOURCE } from "@/utils/constants/subtitles"
 import { i18n } from "@/utils/i18n"
 import { ShadowWrapperContext } from "@/utils/react-shadow-host/create-shadow-host"
 import { cn } from "@/utils/styles/utils"
-import { ensureAiSubtitlesAccess } from "@/utils/subtitles/ai/access-guard"
 import { setAiSubtitlesToastAnchor } from "@/utils/subtitles/toast"
 import { subtitlesSourceAtom, subtitlesStore, subtitlesVisibleAtom } from "../../../atoms"
 import { useSubtitlesUI } from "../../subtitles-ui-context"
@@ -38,9 +37,6 @@ export function RequestAiSubtitlesItem() {
     setPending(true)
 
     try {
-      if (!(await ensureAiSubtitlesAccess())) {
-        return
-      }
       await requestAiSubtitles()
     } finally {
       setPending(false)
@@ -61,7 +57,7 @@ export function RequestAiSubtitlesItem() {
               container={shadowWrapper}
               className="max-w-64 border border-border bg-popover text-popover-foreground"
             >
-              {i18n.t("subtitles.aiSubtitlesHint")}
+              {i18n.t("subtitles.transcription.hint")}
             </TooltipContent>
           </Tooltip>
         </span>
@@ -70,8 +66,6 @@ export function RequestAiSubtitlesItem() {
     >
       <Button
         id={buttonId}
-        // Anchors the refusal toast, so "you need a plan" lands on the control
-        // that was pressed instead of in the far corner of the page.
         ref={setAiSubtitlesToastAnchor}
         type="button"
         variant="ghost-secondary"

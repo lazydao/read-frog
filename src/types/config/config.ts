@@ -15,6 +15,7 @@ import { DEFAULT_TRANSLATION_HUB_SHORTCUT_KEY } from "@/utils/constants/translat
 import {
   doesProviderSupportsCapability,
   getProviderIdsForCapability,
+  isBuiltInAiProviderId,
 } from "@/utils/providers/provider-registry"
 import { normalizeSelectionToolbarLists } from "@/utils/selection-toolbar-order"
 import { floatingButtonSchema } from "./floating-button"
@@ -218,6 +219,13 @@ export const configSchema = z
     for (const featureKey of FEATURE_KEYS) {
       const def = FEATURE_PROVIDER_DEFS[featureKey]
       const providerId = def.getProviderId(data)
+      // Inactive surfaces are kept in the schema so old settings round-trip.
+      if (
+        featureKey !== "pageTranslation" &&
+        featureKey !== "videoSubtitles" &&
+        isBuiltInAiProviderId(providerId)
+      )
+        continue
 
       if (
         !doesProviderSupportsCapability(featureKey, data.providersConfig, providerId, {
@@ -246,10 +254,6 @@ export const configSchema = z
           path: ["languageDetection", "providerId"],
         })
       } else if (
-        // Capability-based, like the FEATURE_KEYS loop above, rather than a
-        // providersConfig lookup: Built-in AI is never a row in
-        // providersConfig, so requiring one there is what used to make a
-        // hosted provider fail validation and reset the whole config.
         !doesProviderSupportsCapability("languageDetection", data.providersConfig, ldProviderId, {
           requireEnable: true,
         })
@@ -280,6 +284,7 @@ export const configSchema = z
     ]
 
     actionProviderEntries.forEach(({ providerId, path }) => {
+      if (isBuiltInAiProviderId(providerId)) return
       if (
         !doesProviderSupportsCapability("customAction", data.providersConfig, providerId, {
           requireEnable: true,

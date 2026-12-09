@@ -147,7 +147,7 @@ describe("config provider enabled validation", () => {
     expect(issuePaths).toContain("selectionToolbar.features.translate.providerId")
   })
 
-  it("allows built-in AI for page translation", () => {
+  it("rejects retired hosted AI for page translation", () => {
     const issuePaths = getIssuePaths({
       ...DEFAULT_CONFIG,
       pageTranslation: {
@@ -156,34 +156,7 @@ describe("config provider enabled validation", () => {
       },
     })
 
-    expect(issuePaths).not.toContain("pageTranslation.providerId")
-  })
-
-  it("allows built-in AI for every feature that declares the capability", () => {
-    // Subtitles and input translation gained hosted routes, so the built-in
-    // providers now declare those capabilities and the schema must accept them.
-    for (const providerId of ["read-frog-free-ai", "read-frog-advance-ai"]) {
-      expect(
-        getIssuePaths({
-          ...DEFAULT_CONFIG,
-          inputTranslation: { ...DEFAULT_CONFIG.inputTranslation, providerId },
-        }),
-      ).not.toContain("inputTranslation.providerId")
-
-      expect(
-        getIssuePaths({
-          ...DEFAULT_CONFIG,
-          videoSubtitles: { ...DEFAULT_CONFIG.videoSubtitles, providerId },
-        }),
-      ).not.toContain("videoSubtitles.providerId")
-
-      expect(
-        getIssuePaths({
-          ...DEFAULT_CONFIG,
-          languageDetection: { mode: "llm" as const, providerId },
-        }),
-      ).not.toContain("languageDetection.providerId")
-    }
+    expect(issuePaths).toContain("pageTranslation.providerId")
   })
 
   it("still rejects a provider id no capability covers", () => {

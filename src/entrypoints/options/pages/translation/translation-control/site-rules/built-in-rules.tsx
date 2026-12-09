@@ -2,14 +2,13 @@ import { useMemo, useState } from "react"
 import { Button } from "@/components/ui/base-ui/button"
 import { Input } from "@/components/ui/base-ui/input"
 import { i18n } from "@/utils/i18n"
+import { BUILT_IN_SITE_RULES as builtInRules } from "@/utils/site-rules/built-in"
 import { ConfigItem } from "../../../../components/config-item"
 import { BuiltInRuleRow } from "./built-in-rule-row"
-import { useActiveBuiltInSiteRules } from "./use-active-built-in-rules"
 
 const PAGE_SIZE = 50
 
 export function BuiltInRules() {
-  const builtInRules = useActiveBuiltInSiteRules()
   const [search, setSearch] = useState("")
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
 
@@ -26,7 +25,7 @@ export function BuiltInRules() {
         matches.some((pattern) => pattern.toLowerCase().includes(query))
       )
     })
-  }, [builtInRules, search])
+  }, [search])
 
   const visibleRules = filteredRules.slice(0, visibleCount)
 

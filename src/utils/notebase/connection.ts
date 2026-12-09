@@ -6,70 +6,15 @@ import type {
 } from "@/types/config/selection-toolbar"
 import { selectionToolbarCustomActionNotebaseAccountSchema } from "@/types/config/selection-toolbar"
 
-export type NotebaseConnectionOwnershipKind = "owned" | "notebase_unavailable" | "foreign_account"
-
-export interface NotebaseConnectionOwnership {
-  kind: NotebaseConnectionOwnershipKind
-}
-
-export function createNotebaseConnectedAccountSnapshot(
+function createNotebaseConnectedAccountSnapshot(
   account: unknown,
 ): SelectionToolbarCustomActionNotebaseAccount | undefined {
   const parsedAccount = selectionToolbarCustomActionNotebaseAccountSchema.safeParse(account)
   return parsedAccount.success ? parsedAccount.data : undefined
 }
 
-export function isSameNotebaseAccount(
-  storedAccount: SelectionToolbarCustomActionNotebaseAccount | undefined,
-  currentAccount: SelectionToolbarCustomActionNotebaseAccount | undefined,
-) {
-  return !!storedAccount && !!currentAccount && storedAccount.id === currentAccount.id
-}
-
-export function isConnectedNotebaseInList(
-  connection: SelectionToolbarCustomActionNotebaseConnection | undefined,
-  notebases: readonly { id: string }[] | undefined,
-) {
-  return !!connection && !!notebases?.some((notebase) => notebase.id === connection.notebaseId)
-}
-
-export function classifyConnectedNotebaseOwnership({
-  connection,
-  currentAccount,
-  isOwned,
-}: {
-  connection: SelectionToolbarCustomActionNotebaseConnection
-  currentAccount: SelectionToolbarCustomActionNotebaseAccount
-  isOwned: boolean
-}): NotebaseConnectionOwnership {
-  if (isOwned) {
-    return { kind: "owned" }
-  }
-
-  return isSameNotebaseAccount(connection.connectedAccount, currentAccount)
-    ? { kind: "notebase_unavailable" }
-    : { kind: "foreign_account" }
-}
-
-export function refreshNotebaseConnectionAccountSnapshot(
-  connection: SelectionToolbarCustomActionNotebaseConnection,
-  connectedAccount: SelectionToolbarCustomActionNotebaseAccount,
-  notebaseNameSnapshot?: string,
-): SelectionToolbarCustomActionNotebaseConnection {
-  return {
-    ...connection,
-    notebaseNameSnapshot: notebaseNameSnapshot?.trim() || connection.notebaseNameSnapshot,
-    connectedAccount,
-  }
-}
-
-export function formatNotebaseConnectedAccountLabel(
-  account: SelectionToolbarCustomActionNotebaseAccount | undefined,
-) {
-  return account ? `${account.name} (${account.email})` : null
-}
-
-export function sanitizeCustomActionNotebaseConnection(
+// Sanitize legacy saved action data for local config imports.
+function sanitizeCustomActionNotebaseConnection(
   connection: SelectionToolbarCustomActionNotebaseConnection | undefined,
   outputSchema: SelectionToolbarCustomActionOutputField[],
 ): SelectionToolbarCustomActionNotebaseConnection | undefined {

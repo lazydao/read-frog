@@ -163,11 +163,7 @@ function ImportConfig() {
                 children: i18n.t("options.preference.config.manualSync.glossaryUndo"),
                 onClick: () => {
                   void (async () => {
-                    // The sync base still describes the last real agreement with
-                    // the cloud, and an import never touched it.
-                    // Refused when the slot has since been taken by a sync.
-                    // Say so rather than leaving the click to do nothing.
-                    if (!(await restoreUndoSnapshot({ source: "import", clearBase: false }))) {
+                    if (!(await restoreUndoSnapshot())) {
                       toastManager.add({
                         type: "error",
                         title: i18n.t(

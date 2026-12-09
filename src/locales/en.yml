@@ -2,14 +2,6 @@ name: TransFrog
 extName: "TransFrog - Page & Caption Translator"
 extDescription: Translate web pages and YouTube captions with your own AI or translation providers.
 uninstallSurveyUrl: https://tally.so/r/nPK6Ob
-account:
-  login: Log in
-  webApp: Web app
-  logout: Log out
-  logoutError: Failed to log out. Please try again.
-  grantAccess: Grant access
-  grantAccessHint: Needs access to readfrog.app
-  grantAccessError: Failed to grant access. Please try again.
 dataTypes:
   string: Text
   number: Number
@@ -57,11 +49,6 @@ popup:
     notification: What's new in TransFrog
   aiSmartContext: AI Smart Context
   aiSmartContextDescription: Uses webpage context to improve translation quality. Requires LLM translation provider.
-  storeReview:
-    title: Enjoying TransFrog?
-    description: A quick store review helps other readers find it.
-    action: Write a review
-    dismiss: Dismiss
   more:
     title: More
     help: Help
@@ -151,24 +138,6 @@ options:
     configTitle: Provider config
     addProvider: Add provider
     builtInProvider: Built-in provider
-    builtInAiUsage:
-      title: Built-in AI quota
-      remaining: "$1% left"
-      supportedFeatures: "Supports $1 features"
-      resetsAt: "Resets at $1"
-      daily: Daily quota
-      weekly: Weekly quota
-      oneTime: Bonus quota
-      expiresAt: "Expires at $1"
-      features:
-        pageTranslation: Page translation
-        customAction: Custom AI Actions
-        noteSuggestion: Note suggestions
-        selectionTranslation: Selection translation
-        videoSubtitles: Video subtitles
-        inputTranslation: Input translation
-        languageDetection: Language detection
-        pdfTranslation: PDF translation
     sponsorCta: Get fast, cost-effective AI
     sponsorCtaJalapenoCloud: Get 50% Off GLM 5.3
     setApiKeyWarning:
@@ -251,13 +220,8 @@ options:
       invalidJson: Invalid JSON format
     providers:
       name:
-        builtInAi: Built-in AI
-        builtInAiAdvance: Advanced Built-in AI
         customChatComplete: Custom Chat Complete
         customResponses: Custom Responses
-      attribution:
-        builtInAi: TransFrog's hosted standard model. Pro and Ultra members can use it on every feature, on a weekly quota; on the free plan it runs Custom AI Actions only.
-        builtInAiAdvance: TransFrog's hosted advanced model, exclusive to Ultra members. Runs page translation, Custom AI Actions, and every other Built-in AI feature on a shared weekly quota. Uses up the quota faster than the standard model.
       description:
         openai: Provides models like GPT-4o
         azure: Azure-hosted OpenAI models through your deployments
@@ -378,82 +342,6 @@ options:
         urlPattern: URL Pattern
     config:
       title: Config
-      googleDrive:
-        title: Google Drive cloud sync
-        description: Downloads config when remote is newer, uploads config when local is newer. Your glossaries travel in a file of their own, merged term by term rather than replaced.
-        sync: Sync to Google Drive
-        syncing: Syncing...
-        syncSuccess:
-          uploaded: Local config uploaded to cloud
-          downloaded: Remote config applied
-          sameChanges: Same config changes on both sides, synced
-          noChange: Config already in sync
-          unresolved: Config conflicts resolved and synced
-        syncError: Config sync failed, please try again
-        accountChangedError: The signed-in Google account changed while the dialog was open. Nothing was uploaded — sync again.
-        metadataCorrupted: Sync metadata corrupted, remote config applied
-        lastSyncTime: Last sync at
-        logout: Logout
-        logoutSuccess: Logged out from Google account
-        unresolved:
-          title: Configuration sync resolution
-          description: Local and remote configurations differ. Please choose which version to keep for each field.
-          resolved: Resolved
-          unresolved: Unresolved
-          localValue: Local value
-          remoteValue: Remote value
-          useLocal: Use local
-          useRemote: Use remote
-          useAllLocal: Use all local
-          useAllRemote: Use all remote
-          reset: Reset selection
-          progress: Resolved $1/$2 changes
-          confirm: Confirm sync
-          cancel: Cancel
-          hasUnresolvedInChildren: ⚠ Contains unresolved changes
-          item: item
-          items: items
-          unresolvedPrompt: "[Unresolved - please select]"
-          localLatest: Local latest
-          remoteLatest: Remote latest
-          bothChanged: Both changed
-          localChanged: Local changed
-          remoteChanged: Remote changed
-          configValid: Config is valid
-          configInvalid: Config is invalid
-          resolveToContinue: Resolve conflicts to continue
-          validationAlert:
-            title: The merged config has validation errors.
-            description: "Adjust the differences below to fix:"
-          moreErrors: ...and $1 more errors
-        glossary:
-          thisDevice: This device
-          cloud: Cloud
-          deleted: Deleted
-          disabled: off
-          upToDate: Glossaries already in sync
-          uploaded: Glossaries uploaded to cloud
-          merged: "Glossaries synced: $1 added, $2 updated, $3 removed"
-          undo: Undo
-          undone: Glossaries restored to how they were before the sync
-          undoUnavailable: That undo is no longer available — your glossaries have changed since.
-          retry: The glossary changed while syncing. Run it again.
-          accountChangedRetry: The signed-in Google account changed while the dialog was open. Nothing was uploaded — sync again.
-          busy: Another tab is syncing your glossaries right now.
-          malformed: The glossary file in your Drive could not be read, so nothing was changed.
-          versionTooNew: That glossary file was written by a newer version of TransFrog. Update the extension first.
-          duplicateFiles: Your Drive holds more than one glossary file. Nothing was changed - please remove the extra one.
-          capExceeded: "Merging would go over the glossary limit by $1. Nothing was changed."
-          failed: Glossary sync failed
-          review:
-            title: Review this glossary sync
-            description: Choose what to keep where the two copies disagree.
-            firstSync: "First sync on this device: $1 coming from the cloud, $2 going up."
-            accountChanged: "Signed in as $1, which is not the account this device last synced with. Its $2 glossary rows will be uploaded to this account. To take only this account's glossaries, cancel, delete yours here, and sync again."
-            destructive: "This sync removes $1 of the $2 glossary rows on this device."
-            moreConflicts: "$1 more differences are not listed. Each keeps the merge's own choice."
-            confirm: Sync
-            cancel: Cancel
       manualSync:
         title: Manual config sync
         description: Manually import and export your configuration settings, and your glossaries with them
@@ -1574,20 +1462,6 @@ options:
       pauseOnHover:
         title: Pause on hover
         description: Pauses the video while the pointer rests on the subtitles, and plays it again once the pointer leaves. Clicking a word to look it up always pauses.
-    aiQuota:
-      title: AI subtitles quota
-      description: AI speech recognition gets you accurate subtitles for any video
-      launchBonusPromo: Subscribe before $1 for an extra 300 transcription minutes
-      loginRequired: Log in to view your AI subtitles quota
-      upgradeRequired: AI subtitles require a Pro or Ultra subscription
-      pools:
-        subscription: Monthly quota
-        launchBonus: Launch gift
-      resetsOn: Resets on $1
-      expiresOn: Expires on $1
-      loadError: Unable to load your quota. Please try again later.
-      remainingOf: $1 / $2 min left
-      used: Used $1 min
     style:
       title: Subtitle style
       description: Display mode, position, fonts, colors and background, set against a live preview
@@ -1698,7 +1572,6 @@ side:
 translateService:
   title: Translation Service
   description: For translate the webpage only
-  builtInModels: Built-in Models
   llmModels: LLM Models
   normalTranslator: Normal Translators
   selectServices: Select services
@@ -1834,8 +1707,18 @@ subtitles:
       retry: Try again
       emptyTitle: No subtitles to show
       backToCurrent: Back to current
-  loadingAiSubtitles: Loading AI subtitles… (estimated 3 min)
-  aiSubtitlesHint: Accurate subtitles generated by advanced AI speech recognition — available even when no official subtitles exist.
+  loadingAiSubtitles: Loading AI subtitles…
+  transcription:
+    title: AI subtitle transcription
+    description: Use your own transcription endpoint for YouTube. Leave it blank to disable generation without affecting existing captions.
+    endpoint: Transcription endpoint URL
+    apiKey: Bearer token (optional)
+    save: Save
+    saved: Saved
+    invalid: Use HTTPS, or HTTP on localhost, without credentials in the URL.
+    error: Could not save transcription settings.
+    hint: Generates subtitles using your configured transcription endpoint.
+    notConfigured: Add a transcription endpoint in the Video Subtitles settings first.
   requestAiSubtitles: Request AI subtitles
   usingAiSubtitles: Using AI subtitles
   settings: Subtitle settings
@@ -1870,35 +1753,13 @@ subtitles:
     aiRateLimited: Too many requests, please try again later
     aiAuthFailed: API authentication failed, please check your API key
     aiServiceUnavailable: Translation service temporarily unavailable
-    aiQuotaExceeded: Monthly AI subtitle quota used up
-    aiQuotaExceededWithReset: Monthly AI subtitle quota used up · resets on $1
-    aiLoginRequired: Log in to view your AI subtitles quota
-    aiSubscriptionRequired: AI subtitles require a Pro or Ultra subscription
-    aiPaymentRequired: Update your payment method to keep generating AI subtitles
-    aiVideoTooLong: This video is too long for AI subtitles
     aiLiveReplayUnsupported: AI subtitles aren't available for live stream replays yet
-    aiStillProcessing: Transcription is still running — click again in a few minutes to pick it up
+    aiStillProcessing: Transcription is taking longer than expected. Try again later.
     aiRequestFailed: AI subtitle request failed, please try again later
     aiNoResponse: AI service did not respond, using original text
     translatedExportFailed: Failed to generate translated subtitles
     translatedExportIncomplete: Failed to translate all subtitle lines
     translatedExportSameLanguage: Source and target languages are the same
-hostedAi:
-  planBadge:
-    pro: Requires the Pro or Ultra plan · Click the badge to get it
-    ultra: Requires the Ultra plan · Click the badge to get it
-  availability:
-    authenticationRequired: Log in to use this provider
-    ultraRequired: Ultra plan required
-    proRequired: Pro or Ultra plan required
-    quotaExhausted: Quota used up
-    serviceUnavailable: Temporarily unavailable
-    usedPercent: "Quota used: $1%"
-    resetsAt: "Resets at $1"
-  errors:
-    rateLimited: Too many requests, please try again later.
-    guestRateLimited: Too many guest requests. Please try again later.
-    userRateLimited: Too many requests. Please try again later.
 hotkey:
   control: Ctrl
   alt: Option

@@ -2,7 +2,7 @@ import type { APIProviderTypes } from "@/types/config/provider"
 import ProviderIcon from "@/components/provider-icon"
 import { useTheme } from "@/components/providers/theme-provider"
 import { buttonVariants } from "@/components/ui/base-ui/button"
-import { env } from "@/env"
+import { UPSTREAM_DOCUMENTATION_URL } from "@/utils/constants/links"
 import {
   PROVIDER_GROUPS,
   PROVIDER_ITEMS,
@@ -71,12 +71,12 @@ export function ConfigHeader({
 
 function getHowToConfigureURL(providerType: APIProviderTypes): string | undefined {
   if (SPECIFIC_TUTORIAL_PROVIDER_TYPES.includes(providerType)) {
-    return `${env.WXT_WEBSITE_URL}/docs/providers/${providerType}`
+    return `${UPSTREAM_DOCUMENTATION_URL}/docs/providers/${providerType}`
   }
   const groupSlug = getProviderGroupSlug(providerType)
   if (!groupSlug) return undefined
 
-  return `${env.WXT_WEBSITE_URL}/docs/providers/${groupSlug}`
+  return `${UPSTREAM_DOCUMENTATION_URL}/docs/providers/${groupSlug}`
 }
 
 function getProviderGroupSlug(providerType: APIProviderTypes): string | undefined {

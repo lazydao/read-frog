@@ -1,6 +1,5 @@
 // @vitest-environment jsdom
 
-import type { ProviderSelectorOption } from "@/utils/providers/provider-display"
 import { render, screen } from "@testing-library/react"
 import { Provider, createStore } from "jotai"
 import { describe, expect, it, vi } from "vitest"
@@ -22,26 +21,7 @@ vi.mock("@/components/llm-providers/provider-selector", () => ({
   default: ({ value }: { value: string }) => <div data-testid="provider-selector">{value}</div>,
 }))
 
-vi.mock("@/components/llm-providers/use-hosted-ai-provider-options", () => ({
-  useHostedAiProviderOptions: (
-    _capability: string,
-    providers: ProviderSelectorOption[],
-  ): ProviderSelectorOption[] =>
-    providers.map((provider) =>
-      "kind" in provider && provider.kind === "system" ? { ...provider, disabled: true } : provider,
-    ),
-}))
-
-vi.mock("@/components/llm-providers/use-hosted-ai-status", () => ({
-  useHostedAiStatus: () => ({
-    status: undefined,
-    isSignedIn: false,
-    isPending: false,
-    isError: false,
-  }),
-}))
-
-const localProvider = structuredClone(DEFAULT_PROVIDER_CONFIG.openai)
+const localProvider = DEFAULT_PROVIDER_CONFIG.openai
 
 function renderLanguageDetection(mode: "basic" | "llm") {
   const store = createStore()
